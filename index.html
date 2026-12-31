@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brazil Field Intelligence</title>
+  <meta name="claude:search" content="Website of Brazil Field Intelligence, a field investigation and brand protection service in Brazil. Visitors move an inspection lens over product photos, scroll through services, the working process and a map of Paraná, and write an inquiry. Dark cinematic landing page in green and purple.">
+  <meta name="description" content="Independent field investigations, test purchases and anti-counterfeiting support in Brazil.">
+  <meta name="theme-color" content="#03070f">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <a class="skip" href="#services">Skip to content</a>
+
+  <!-- Shared icons and logo -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="lg" x1="0" x2="1"><stop offset=".45" stop-color="#1fea5f"/><stop offset="1" stop-color="#4fe0b0"/></linearGradient>
+      <linearGradient id="lp" x1="0" x2="1"><stop offset="0" stop-color="#5a2be0"/><stop offset=".5" stop-color="#7a14ff"/></linearGradient>
+    </defs>
+    <symbol id="logo" viewBox="0 0 62 74">
+      <path fill="url(#lg)" d="M0 16 27 0l10 6L11 21v11l8-5 9 6-17 10v17L0 53z"/>
+      <path fill="url(#lp)" d="M19 25 45 10l10 6-27 16zM18 44l28-16v12L29 50v14l-6 4-5-3z"/>
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path pathLength="1" d="M12 2.5 4 5.5v6c0 5 3.4 8.400 8 10 4.600-1.600 8-5 8-10v-6z"/><path pathLength="1" d="m8.500 12 2.500 2.500 4.500-5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle pathLength="1" cx="10" cy="10" r="6.500"/><path pathLength="1" d="m15 15 6 6"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path pathLength="1" d="M3 7.500h4l2-3h6l2 3h4v12H3z"/><circle pathLength="1" cx="12" cy="13" r="3.800"/></symbol>
+    <symbol id="i-bars" viewBox="0 0 24 24"><path pathLength="1" d="M4 21v-7h3v7zM10.500 21V10h3v11zM17 21V6h3v15z"/><path pathLength="1" d="m3 9 6-5 4 2 6-4"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><path pathLength="1" d="M2 4h3l3 11h10l3-8H6"/><circle pathLength="1" cx="9.500" cy="19" r="1.500"/><circle pathLength="1" cx="16.500" cy="19" r="1.500"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path pathLength="1" d="m12 2.500 9 4.500v10l-9 4.500L3 17V7z"/><path pathLength="1" d="m3 7 9 4.500L21 7M12 11.500v10"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path pathLength="1" d="M12 21.500S5 15 5 9.500a7 7 0 0 1 14 0c0 5.500-7 12-7 12z"/><circle pathLength="1" cx="12" cy="9.500" r="2.500"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><path pathLength="1" d="M12 3v18M7 21h10M4 6h16"/><path pathLength="1" d="m5 6-3 8a3.200 3.200 0 0 0 6 0zM19 6l-3 8a3.200 3.200 0 0 0 6 0z"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle pathLength="1" cx="12" cy="12" r="9.500"/><path pathLength="1" d="M2.500 12h19M12 2.500c5 5 5 14 0 19M12 2.500c-5 5-5 14 0 19"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Brazil Field Intelligence home">
+      <svg class="brand-mark"><use href="#logo"/></svg>
+      <span class="brand-name">Brazil Field<strong>Intelligence</strong></span>
+    </a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a class="active" href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#process">How we work</a>
+      <a href="#coverage">Coverage</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="button button-outline header-cta" href="#contact">Get in touch</a>
+    <span class="progress" aria-hidden="true"></span>
+  </header>
+
+  <main>
+    <!-- SECTION 1: HERO. The lens reveals the inspection view of every product. -->
+    <section class="hero" id="home">
+      <div class="hero-pin">
+        <div class="beams" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="stage" id="stage" role="img" aria-label="Sneaker, T-shirt, handbag, watch, sunglasses and cap on an evidence table, with a cardboard tag stamped FAKE"></div>
+        <div class="xray" id="xray" aria-hidden="true"><div class="stage" id="stage-x"></div></div>
+        <div class="lens" id="lens" aria-hidden="true"><b></b></div>
+        <div class="hero-copy">
+          <p class="eyebrow">Field investigations <i>•</i> Brand protection <i>•</i> Brazil</p>
+          <h1><span><b>Your Local Partner</b></span> <span><b>for Field Investigations</b></span> <span><b class="g">in Brazil.</b></span></h1>
+          <p class="lead">Specialized support for international law firms, intellectual property professionals and brand protection companies.</p>
+          <a class="button button-primary" href="#contact">Discuss an investigation</a>
+          <ul class="hero-proof">
+            <li><svg><use href="#i-shield"/></svg>Anti-counterfeiting support</li>
+            <li><svg><use href="#i-search"/></svg>Market investigations</li>
+            <li><svg><use href="#i-camera"/></svg>Evidence collection</li>
+            <li><svg><use href="#i-bars"/></svg>Market intelligence</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: SERVICES. Diagonal panels that open on hover, focus or tap. -->
+    <section class="services" id="services">
+      <div class="services-head shell reveal">
+        <h2>Local intelligence.<br>On-the-ground execution.</h2>
+        <p>Reliable field investigation and operational support for intellectual property enforcement and brand protection activities in Brazil.</p>
+      </div>
+      <div class="panels" id="panels">
+        <article class="panel fx-pan open" tabindex="0"><div class="panel-img"><img src="assets/img/svc1.webp" alt="" loading="lazy"></div><div class="panel-txt"><svg class="ico"><use href="#i-cart"/></svg><h3>Retail &amp; Market Investigations</h3><p>Retail inspections and identification of suspected counterfeit products.</p></div></article>
+        <article class="panel fx-sheen" tabindex="0"><div class="panel-img"><img src="assets/img/svc2.webp" alt="" loading="lazy"></div><div class="panel-txt"><svg class="ico"><use href="#i-box"/></svg><h3>Test Purchases</h3><p>Authorized purchases, product receipt and acquisition documentation.</p></div></article>
+        <article class="panel fx-flash" tabindex="0"><div class="panel-img"><img src="assets/img/svc3.webp" alt="" loading="lazy"></div><div class="panel-txt"><svg class="ico"><use href="#i-camera"/></svg><h3>Evidence Collection</h3><p>Photographic records, product details and organized field documentation.</p></div></article>
+        <article class="panel fx-scan" tabindex="0"><div class="panel-img"><img src="assets/img/svc4.webp" alt="" loading="lazy"></div><div class="panel-txt"><svg class="ico"><use href="#i-bars"/></svg><h3>Market Intelligence</h3><p>Business information verification, market mapping and establishment checks.</p></div></article>
+      </div>
+    </section>
+
+    <!-- SECTION 3: HOW WE WORK. One item goes from unknown shape to documented file. -->
+    <section class="process" id="process" data-step="0">
+      <div class="process-pin">
+        <div class="grid-bg" aria-hidden="true"></div>
+        <div class="process-copy">
+          <h2>A clear process. Documented execution.</h2>
+          <ol class="steps">
+            <li class="on"><h3>Request &amp; scope</h3><p>We review the objectives, location, instructions and expected deliverables.</p></li>
+            <li><h3>Planning</h3><p>We confirm feasibility, operational steps, timeline and expenses.</p></li>
+            <li><h3>Field execution</h3><p>We carry out the agreed purchases, inspections or local checks.</p></li>
+            <li><h3>Reporting</h3><p>We deliver organized records and documentation within the agreed scope.</p></li>
+          </ol>
+        </div>
+        <div class="exhibit" id="exhibit">
+          <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <img class="ex-x" src="assets/img/shoe-x.webp" alt="" width="1273" height="922">
+          <img class="ex-p" src="assets/img/shoe.webp" alt="Sneaker being examined" width="1273" height="922">
+          <span class="scan" aria-hidden="true"></span>
+          <svg class="leads" viewBox="0 0 1273 922" aria-hidden="true"><path pathLength="1" d="M735 80 620-30H470"/><path pathLength="1" d="M948 300l125-330h140"/><path pathLength="1" d="M400 590 230 380H60"/><path pathLength="1" d="M610 800l90 180h130"/><g><circle cx="735" cy="80" r="11"/><circle cx="948" cy="300" r="11"/><circle cx="400" cy="590" r="11"/><circle cx="610" cy="800" r="11"/></g></svg>
+          <span class="call c1">Label and markings</span><span class="call c2">Stitching</span><span class="call c3">Materials and finish</span><span class="call c4">Sole construction</span>
+          <img class="ex-tag" src="assets/img/tag.webp" alt="" width="590" height="333">
+        </div>
+        <div class="flash" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: WHY US -->
+    <section class="why shell">
+      <div class="why-intro">
+        <h2>Reliable local support. International standards.</h2>
+        <p class="lit" id="lit">We combine local market knowledge with a legal background and a practical understanding of intellectual property matters.</p>
+        <img class="why-watch" id="watch" src="assets/img/watch.webp" alt="" width="399" height="580" loading="lazy">
+      </div>
+      <div class="why-list">
+        <div class="why-item"><svg class="ico"><use href="#i-pin"/></svg><h3>Local Presence</h3><p>Based in Paraná, with regional field coverage.</p></div>
+        <div class="why-item"><svg class="ico"><use href="#i-scale"/></svg><h3>Legal Background</h3><p>Professional experience in law and intellectual property.</p></div>
+        <div class="why-item"><svg class="ico"><use href="#i-shield"/></svg><h3>Evidence-Oriented</h3><p>Structured records and clear documentation of field activities.</p></div>
+        <div class="why-item"><svg class="ico"><use href="#i-globe"/></svg><h3>International Cooperation</h3><p>Direct communication with international professionals.</p></div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: COVERAGE. Scrolling descends from Brazil to northern Paraná. -->
+    <section class="coverage" id="coverage">
+      <div class="coverage-pin">
+        <svg class="map" id="map" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map of Brazil zooming into Paraná: Londrina, Apucarana, Maringá, Arapongas and Cianorte">
+          <path class="m-others"/><path class="m-pr"/><path class="m-net"/><path class="m-net m-pulse"/>
+        </svg>
+        <div class="cities" id="cities" aria-hidden="true"></div>
+        <div class="coverage-copy">
+          <h2>Local knowledge.<br>Regional reach.</h2>
+          <p>Our initial operational coverage includes key cities in northern Paraná:</p>
+          <ul class="city-list"><li>Londrina</li><li>Apucarana</li><li>Maringá</li><li>Arapongas</li><li>Cianorte</li></ul>
+          <small>Additional locations may be considered depending on project requirements and operational feasibility.</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: ABOUT -->
+    <section class="about" id="about">
+      <div class="about-img"><img id="about-img" src="assets/img/brasilia.webp" alt="Cathedral of Brasília at dusk" width="758" height="1130" loading="lazy"></div>
+      <div class="about-copy reveal">
+        <svg class="about-mark" aria-hidden="true"><use href="#logo"/></svg>
+        <h2>An independent local partner for international investigations.</h2>
+        <p>Brazil Field Intelligence is an independent operation focused on field investigations, market intelligence and anti-counterfeiting support in Brazil.</p>
+        <p>Founded by <strong>Esdras Ferreira Pimenta</strong>, a Brazilian attorney with a professional background in intellectual property and innovation.</p>
+      </div>
+    </section>
+
+    <!-- SECTION 7: CONTACT. The form is an evidence tag. -->
+    <section class="contact" id="contact">
+      <img class="contact-bg" src="assets/img/stock.webp" alt="" loading="lazy">
+      <div class="contact-in shell">
+        <div class="contact-copy reveal">
+          <h2>Need local support in Brazil?</h2>
+          <p>Tell us about your investigation requirements. We will review the scope and discuss a suitable approach.</p>
+          <p class="contact-person"><strong>Esdras Ferreira Pimenta</strong><br>Founder, Brazil Field Intelligence<br>Paraná, Brazil</p>
+          <a class="mail" href="mailto:info@brazilfieldintelligence.com">info@brazilfieldintelligence.com</a>
+        </div>
+        <div class="tag-wrap" id="tag-form">
+          <svg class="string" viewBox="0 0 200 150" aria-hidden="true"><path d="M100 146C40 90 70 40 118-10M100 146c50-50 50-100 18-156"/></svg>
+          <form class="contact-form" id="contact-form">
+            <label for="f-name">Full name<input id="f-name" name="name" autocomplete="name" required></label>
+            <label for="f-company">Company or law firm<input id="f-company" name="company" autocomplete="organization"></label>
+            <label for="f-email">Professional email<input id="f-email" type="email" name="email" autocomplete="email" required></label>
+            <label for="f-message">How can we assist?<textarea id="f-message" name="message" rows="4" required placeholder="Briefly describe the investigation, location and requested support."></textarea></label>
+            <button class="button button-dark" type="submit">Send inquiry</button>
+            <p class="form-note" id="form-note" role="status">Opens your email app with the inquiry filled in.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer shell">
+    <a class="brand" href="#home" aria-label="Back to top"><svg class="brand-mark"><use href="#logo"/></svg><span class="brand-name">Brazil Field<strong>Intelligence</strong></span></a>
+    <span>Independent field investigation support in Brazil</span>
+    <span><a href="mailto:info@brazilfieldintelligence.com">info@brazilfieldintelligence.com</a></span>
+    <span>Paraná, Brazil</span>
+  </footer>
+  <script src="map.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
