@@ -15,13 +15,13 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.conta
 // ---------- Hero layers ----------
 // box: position in the 2616 x 1640 scene. depth: parallax strength. out: direction it flies on scroll. from: entrance offset.
 const layers = [
-  { id: 'shirt',   box: [880, 0, 1080],     r: 1.048, depth: .35,  out: [10, -34, 4],    from: ['0', '-60%', '6deg'],     d: .15, t: 6,   label: 'Apparel' },
-  { id: 'bag',     box: [1690, 300, 900],   r: 1.055, depth: .6,   out: [60, -22, 14],   from: ['70%', '-20%', '18deg'],  d: .4,  t: 5.2, label: 'Leather goods' },
-  { id: 'perfume', box: [1370, 680, 420],   r: 1.464, depth: .75,  out: [22, -46, 18],   from: ['0', '-120%', '24deg'],   d: .5,  t: 5.4, label: 'Fragrances' },
-  { id: 'shoe',    box: [60, 420, 1360],    r: .801,  depth: .95,  out: [-52, -18, -20], from: ['-80%', '10%', '-28deg'], d: .6,  t: 4.6, label: 'Footwear' },
-  { id: 'cap',     box: [1870, 1010, 730],  r: .703,  depth: 1.1,  out: [52, 26, 26],    from: ['90%', '40%', '30deg'],   d: .8,  t: 5.6, label: 'Headwear' },
-  { id: 'watch',   box: [1580, 950, 420],   r: 1.521, depth: 1.35, out: [14, 48, -40],   from: ['0', '120%', '-40deg'],   d: .95, t: 4.2, label: 'Watches' },
-  { id: 'glasses', box: [820, 1240, 600],   r: .43,   depth: 1.6,  out: [-30, 46, 30],   from: ['-20%', '180%', '20deg'], d: 1.1, t: 4.9, label: 'Eyewear' },
+  { id: 'shirt',   box: [880, 0, 1080],     r: 1.048, depth: .35,  out: [10, -34, 4],    from: ['0', '-60%', '6deg'],     d: .15, t: 6,   label: 'Apparel', at: [.5, .4] },
+  { id: 'bag',     box: [1690, 300, 900],   r: 1.055, depth: .6,   out: [60, -22, 14],   from: ['70%', '-20%', '18deg'],  d: .4,  t: 5.2, label: 'Leather goods', at: [.55, .6] },
+  { id: 'perfume', box: [1370, 680, 420],   r: 1.464, depth: .75,  out: [22, -46, 18],   from: ['0', '-120%', '24deg'],   d: .5,  t: 5.4, label: 'Perfume', at: [.4, .35], suspect: 'cap finish, glass moulding', marks: [[.5, .15], [.5, .62]] },
+  { id: 'shoe',    box: [60, 420, 1360],    r: .801,  depth: .95,  out: [-52, -18, -20], from: ['-80%', '10%', '-28deg'], d: .6,  t: 4.6, label: 'Footwear', at: [.5, .45] },
+  { id: 'cap',     box: [1870, 1010, 730],  r: .703,  depth: 1.1,  out: [52, 26, 26],    from: ['90%', '40%', '30deg'],   d: .8,  t: 5.6, label: 'Headwear', at: [.5, .5] },
+  { id: 'watch',   box: [1580, 950, 420],   r: 1.521, depth: 1.35, out: [14, 48, -40],   from: ['0', '120%', '-40deg'],   d: .95, t: 4.2, label: 'Watch', at: [.5, .5], suspect: 'dial print, bracelet links', marks: [[.5, .42], [.5, .87]] },
+  { id: 'glasses', box: [820, 1240, 600],   r: .43,   depth: 1.6,  out: [-30, 46, 30],   from: ['-20%', '180%', '20deg'], d: 1.1, t: 4.9, label: 'Eyewear', at: [.3, .5], suspect: 'hinges, frame finish', marks: [[.12, .34], [.72, .42]] },
   { id: 'tag',     box: [1150, 1330, 520],  r: .564,  depth: 1.9,  out: [-4, 62, -16],   from: ['0', '0', '0'],           d: 0,   t: 1,   label: '' },
 ];
 const hero = $('.hero'), heroPin = $('.hero-pin'), copy = $('.hero-copy'), stage = $('#stage'), stageX = $('#stage-x'), xray = $('#xray'), lens = $('#lens'), lensText = $('b', lens);
@@ -30,7 +30,9 @@ for (const [host, suffix] of [[stage, ''], [stageX, '-x']]) for (const l of laye
   const el = document.createElement('div');
   el.className = `layer ${l.id}`;
   el.style.cssText = `left:${pct(l.box[0], 2616)};top:${pct(l.box[1], 1640)};width:${pct(l.box[2], 2616)};--ix:${l.from[0]};--iy:${l.from[1]};--ir:${l.from[2]};--d:${l.d}s;--t:${l.t}s`;
-  el.innerHTML = `<div><img src="assets/img/${l.id}${suffix}.webp" alt="" draggable="false"></div>`;
+  if (l.suspect) el.classList.add('suspect');
+  const marks = suffix ? (l.marks || []).map(([x, y]) => `<i class="mark" style="left:${x * 100}%;top:${y * 100}%"></i>`).join('') : '';
+  el.innerHTML = `<div><img src="assets/img/${l.id}${suffix}.webp" alt="" draggable="false">${marks}</div>`;
   host.append(el);
   (l.els ||= []).push(el);
 }
@@ -45,7 +47,30 @@ heroPin.addEventListener('pointermove', e => {
 });
 heroPin.addEventListener('pointerleave', () => { ptr.last = -1e9; ptr.tx = ptr.ty = 0; });
 
-let labelNow = '';
+let verdictNow = '';
+// Alpha maps let the lens report the product really under it, not just its rectangle.
+const SIZE = 64;
+for (const l of layers) {
+  const img = l.els[0].querySelector('img');
+  const read = () => {
+    const c = document.createElement('canvas'); c.width = c.height = SIZE;
+    const g = c.getContext('2d', { willReadFrequently: true });
+    g.drawImage(img, 0, 0, SIZE, SIZE);
+    try { l.alpha = g.getImageData(0, 0, SIZE, SIZE).data; } catch { /* file:// keeps the rectangle test */ }
+  };
+  img.complete && img.naturalWidth ? read() : img.addEventListener('load', read, { once: true });
+}
+const hits = (l, u, v) => {                                    // u, v in the 2616 x 1640 scene
+  const x = (u - l.box[0]) / l.box[2], y = (v - l.box[1]) / (l.box[2] * l.r);
+  if (x < 0 || x >= 1 || y < 0 || y >= 1) return false;
+  return !l.alpha || l.alpha[((y * SIZE | 0) * SIZE + (x * SIZE | 0)) * 4 + 3] > 90;
+};
+const tour = ['watch', 'shoe', 'perfume', 'bag', 'glasses', 'shirt', 'cap'].map(id => layers.find(l => l.id === id));
+heroPin.addEventListener('pointerdown', e => {                 // a tap on phones inspects that spot
+  if (e.target.closest('a')) return;
+  const b = heroPin.getBoundingClientRect();
+  ptr.mx = e.clientX; ptr.my = e.clientY - b.top; ptr.last = performance.now();
+});
 function drawHero(p, now) {
   const W = heroPin.clientWidth, H = heroPin.clientHeight;
   ptr.x += (ptr.tx - ptr.x) * .07; ptr.y += (ptr.ty - ptr.y) * .07;
@@ -61,9 +86,11 @@ function drawHero(p, now) {
   // The lens follows the pointer; left alone, it patrols the evidence by itself.
   const s = stage.getBoundingClientRect(), pin = heroPin.getBoundingClientRect(), sx = s.left - pin.left, sy = s.top - pin.top;
   const idle = still || now - ptr.last > 2600, t = still ? 1.2 : now / 1000;
-  const gx = idle ? sx + s.width * (.5 + .3 * Math.sin(t * .55)) : ptr.mx;
-  const gy = idle ? sy + s.height * (.53 + .2 * Math.sin(t * .83 + 1)) : ptr.my;
-  const k = still ? 1 : idle ? .035 : .16;
+  // Left alone, it visits one product after another.
+  const stop = tour[still ? 0 : Math.floor(t / 3.2) % tour.length];
+  const gx = idle ? sx + s.width * (stop.box[0] + stop.box[2] * stop.at[0]) / 2616 : ptr.mx;
+  const gy = idle ? sy + s.height * (stop.box[1] + stop.box[2] * stop.r * stop.at[1]) / 1640 : ptr.my;
+  const k = still ? 1 : idle ? .06 : .16;
   loupe.x += (gx - loupe.x) * k; loupe.y += (gy - loupe.y) * k;
   const over = loupe.x > sx - 40 && loupe.y > sy - 60;         // stay off the headline
   const want = (still || now > 2500) && over && p < .55 ? Math.min(W * (small.matches ? .21 : .28), H * .19, 165) : 0;
@@ -75,14 +102,26 @@ function drawHero(p, now) {
   stageX.style.transformOrigin = `${loupe.x - sx}px ${loupe.y - sy}px`;
   stageX.style.transform = 'scale(1.22)';
   const u = (loupe.x - sx) / s.width * 2616, v = (loupe.y - sy) / s.height * 1640;
-  let best = null, bd = 1e9;
-  for (const l of layers) if (l.label) {
-    const ratio = l.r;
-    const d = Math.hypot((u - l.box[0] - l.box[2] / 2) / l.box[2], (v - l.box[1] - l.box[2] * ratio / 2) / (l.box[2] * ratio));
-    const inside = u > l.box[0] && u < l.box[0] + l.box[2] && v > l.box[1] && v < l.box[1] + l.box[2] * ratio;
-    if (inside || d < bd) { bd = inside ? -1 : d; best = l; }   // the front-most product under the lens wins
+  let found = null;
+  for (const l of layers) if (l.label && hits(l, u, v)) found = l;   // the front-most one wins
+  const state = !found ? '' : found.suspect ? 'alert' : 'clear';
+  const key = found ? found.id : '';
+  if (key !== verdictNow) {
+    verdictNow = key;
+    lens.dataset.state = state;
+    lensText.replaceChildren();
+    if (found) {
+      const head = document.createElement('strong'), note = document.createElement('span');
+      head.textContent = found.suspect ? 'Suspected counterfeit' : 'Reference sample';
+      note.textContent = found.suspect ? `${found.label}: check ${found.suspect}` : `${found.label}: used for comparison`;
+      lensText.append(head, note);
+    }
   }
-  if (best.label !== labelNow) lensText.textContent = labelNow = best.label;
+  lensText.hidden = !found;
+  // Keep the verdict on screen.
+  const half = lensText.offsetWidth / 2 + 8;
+  lensText.style.marginLeft = (clamp(loupe.x, half, Math.max(half, W - half)) - loupe.x).toFixed(0) + 'px';
+  lens.classList.toggle('above', loupe.y + r + 115 > H);
 }
 
 // ---------- Service panels ----------
