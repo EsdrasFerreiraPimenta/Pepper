@@ -17,11 +17,11 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.conta
 const layers = [
   { id: 'shirt',   box: [880, 0, 1080],     r: 1.048, depth: .35,  out: [10, -34, 4],    from: ['0', '-60%', '6deg'],     d: .15, t: 6,   label: 'Apparel', at: [.5, .4] },
   { id: 'bag',     box: [1690, 300, 900],   r: 1.055, depth: .6,   out: [60, -22, 14],   from: ['70%', '-20%', '18deg'],  d: .4,  t: 5.2, label: 'Leather goods', at: [.55, .6] },
-  { id: 'perfume', box: [1370, 680, 420],   r: 1.464, depth: .75,  out: [22, -46, 18],   from: ['0', '-120%', '24deg'],   d: .5,  t: 5.4, label: 'Perfume', at: [.4, .35], suspect: 'cap finish, glass moulding', marks: [[.5, .15], [.5, .62]] },
+  { id: 'perfume', box: [1370, 680, 420],   r: 1.464, depth: .75,  out: [22, -46, 18],   from: ['0', '-120%', '24deg'],   d: .5,  t: 5.4, label: 'Perfume', at: [.4, .35], suspect: true, marks: [[.5, .15], [.5, .62]] },
   { id: 'shoe',    box: [60, 420, 1360],    r: .801,  depth: .95,  out: [-52, -18, -20], from: ['-80%', '10%', '-28deg'], d: .6,  t: 4.6, label: 'Footwear', at: [.5, .45] },
   { id: 'cap',     box: [1870, 1010, 730],  r: .703,  depth: 1.1,  out: [52, 26, 26],    from: ['90%', '40%', '30deg'],   d: .8,  t: 5.6, label: 'Headwear', at: [.5, .5] },
-  { id: 'watch',   box: [1580, 950, 420],   r: 1.521, depth: 1.35, out: [14, 48, -40],   from: ['0', '120%', '-40deg'],   d: .95, t: 4.2, label: 'Watch', at: [.5, .5], suspect: 'dial print, bracelet links', marks: [[.5, .42], [.5, .87]] },
-  { id: 'glasses', box: [820, 1240, 600],   r: .43,   depth: 1.6,  out: [-30, 46, 30],   from: ['-20%', '180%', '20deg'], d: 1.1, t: 4.9, label: 'Eyewear', at: [.3, .5], suspect: 'hinges, frame finish', marks: [[.12, .34], [.72, .42]] },
+  { id: 'watch',   box: [1580, 950, 420],   r: 1.521, depth: 1.35, out: [14, 48, -40],   from: ['0', '120%', '-40deg'],   d: .95, t: 4.2, label: 'Watch', at: [.5, .5], suspect: true, marks: [[.5, .42], [.5, .87]] },
+  { id: 'glasses', box: [820, 1240, 600],   r: .43,   depth: 1.6,  out: [-30, 46, 30],   from: ['-20%', '180%', '20deg'], d: 1.1, t: 4.9, label: 'Eyewear', at: [.3, .5], suspect: true, marks: [[.12, .34], [.72, .42]] },
   { id: 'tag',     box: [1150, 1330, 520],  r: .564,  depth: 1.9,  out: [-4, 62, -16],   from: ['0', '0', '0'],           d: 0,   t: 1,   label: '' },
 ];
 const hero = $('.hero'), heroPin = $('.hero-pin'), copy = $('.hero-copy'), stage = $('#stage'), stageX = $('#stage-x'), xray = $('#xray'), lens = $('#lens'), lensText = $('b', lens);
@@ -112,9 +112,10 @@ function drawHero(p, now) {
     lensText.replaceChildren();
     if (found) {
       const head = document.createElement('strong'), note = document.createElement('span');
-      head.textContent = found.suspect ? 'Suspected counterfeit' : 'Reference sample';
-      note.textContent = found.suspect ? `${found.label}: check ${found.suspect}` : `${found.label}: used for comparison`;
-      lensText.append(head, note);
+      head.textContent = found.suspect ? 'Fake' : 'Reference sample';
+      note.textContent = `${found.label}: used for comparison`;
+      lensText.append(head);
+      if (!found.suspect) lensText.append(note);
     }
   }
   lensText.hidden = !found;
