@@ -73,6 +73,7 @@ h1 span{display:block;overflow:clip;overflow-clip-margin:.12em}h1 b{display:bloc
 .panel-txt{position:absolute;z-index:2;left:clamp(20px,2.500vw,40px);right:18px;bottom:34px;transform:skewX(9deg)}.panel:first-child .panel-txt{left:calc(7vw + var(--gut) + 38px)}.panel:last-child .panel-txt{right:9vw}
 .panel h3{font-size:clamp(18px,1.800vw,28px);max-width:11em}.panel .ico{width:42px;height:42px;margin-bottom:14px}
 .panel-txt p{color:#d3dde8;width:min(23em,34vw);display:grid;max-height:0;opacity:0;transition:max-height .6s var(--ease),opacity .3s,margin .6s}.panel.open p{max-height:8em;opacity:1;margin-top:10px;transition-delay:0s,.35s,0s}
+.panel:nth-child(1) img{object-position:30% 40%}.panel:nth-child(2) img{object-position:45% 30%}.panel:nth-child(3) img{object-position:50% 35%}.panel:nth-child(4) img{object-position:42% 40%}
 .panel-img:after{content:"";position:absolute;inset:0;opacity:0;pointer-events:none}
 .open.fx-pan img{animation:pan 9s ease-in-out infinite alternate}@keyframes pan{from{transform:scale(1.120) translateX(3%)}to{transform:scale(1.120) translateX(-4%)}}
 .open.fx-sheen .panel-img:after{opacity:1;background:linear-gradient(105deg,transparent 42%,#cfe3ff55 50%,transparent 58%);animation:sheen 3.200s ease-in-out infinite}@keyframes sheen{from{transform:translateX(-70%)}60%,to{transform:translateX(75%)}}
