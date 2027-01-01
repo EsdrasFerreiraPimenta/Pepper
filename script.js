@@ -15,13 +15,14 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.conta
 // ---------- Hero layers ----------
 // box: position in the 2616 x 1640 scene. depth: parallax strength. out: direction it flies on scroll. from: entrance offset.
 const layers = [
-  { id: 'shirt',   box: [940, 104, 1456],  depth: .35, out: [10, -34, 4],    from: ['0', '-60%', '6deg'],    d: .15, t: 6,   label: 'Apparel' },
-  { id: 'bag',     box: [1323, 330, 1293], depth: .6,  out: [60, -22, 14],   from: ['70%', '-20%', '18deg'], d: .4,  t: 5.2, label: 'Leather goods' },
-  { id: 'shoe',    box: [62, 445, 1273],   depth: .95, out: [-52, -18, -20], from: ['-80%', '10%', '-28deg'], d: .6, t: 4.6, label: 'Footwear' },
-  { id: 'cap',     box: [1930, 880, 686],  depth: 1.1, out: [52, 26, 26],    from: ['90%', '40%', '30deg'],  d: .8,  t: 5.6, label: 'Headwear' },
-  { id: 'watch',   box: [1576, 957, 399],  depth: 1.35, out: [14, 48, -40],  from: ['0', '120%', '-40deg'],  d: .95, t: 4.2, label: 'Watches' },
-  { id: 'glasses', box: [764, 1097, 690],  depth: 1.6, out: [-30, 46, 30],   from: ['-20%', '180%', '20deg'], d: 1.1, t: 4.9, label: 'Eyewear' },
-  { id: 'tag',     box: [1021, 1268, 590], depth: 1.9, out: [-4, 62, -16],   from: ['0', '0', '0'],          d: 0,   t: 1,   label: '' },
+  { id: 'shirt',   box: [880, 0, 1080],     r: 1.048, depth: .35,  out: [10, -34, 4],    from: ['0', '-60%', '6deg'],     d: .15, t: 6,   label: 'Apparel' },
+  { id: 'bag',     box: [1690, 300, 900],   r: 1.055, depth: .6,   out: [60, -22, 14],   from: ['70%', '-20%', '18deg'],  d: .4,  t: 5.2, label: 'Leather goods' },
+  { id: 'perfume', box: [1370, 680, 420],   r: 1.464, depth: .75,  out: [22, -46, 18],   from: ['0', '-120%', '24deg'],   d: .5,  t: 5.4, label: 'Fragrances' },
+  { id: 'shoe',    box: [60, 420, 1360],    r: .801,  depth: .95,  out: [-52, -18, -20], from: ['-80%', '10%', '-28deg'], d: .6,  t: 4.6, label: 'Footwear' },
+  { id: 'cap',     box: [1870, 1010, 730],  r: .703,  depth: 1.1,  out: [52, 26, 26],    from: ['90%', '40%', '30deg'],   d: .8,  t: 5.6, label: 'Headwear' },
+  { id: 'watch',   box: [1580, 950, 420],   r: 1.521, depth: 1.35, out: [14, 48, -40],   from: ['0', '120%', '-40deg'],   d: .95, t: 4.2, label: 'Watches' },
+  { id: 'glasses', box: [820, 1240, 600],   r: .43,   depth: 1.6,  out: [-30, 46, 30],   from: ['-20%', '180%', '20deg'], d: 1.1, t: 4.9, label: 'Eyewear' },
+  { id: 'tag',     box: [1150, 1330, 520],  r: .564,  depth: 1.9,  out: [-4, 62, -16],   from: ['0', '0', '0'],           d: 0,   t: 1,   label: '' },
 ];
 const hero = $('.hero'), heroPin = $('.hero-pin'), copy = $('.hero-copy'), stage = $('#stage'), stageX = $('#stage-x'), xray = $('#xray'), lens = $('#lens'), lensText = $('b', lens);
 const pct = (n, of) => n / of * 100 + '%';
@@ -76,7 +77,7 @@ function drawHero(p, now) {
   const u = (loupe.x - sx) / s.width * 2616, v = (loupe.y - sy) / s.height * 1640;
   let best = null, bd = 1e9;
   for (const l of layers) if (l.label) {
-    const ratio = { shirt: .55, bag: .78, shoe: .72, cap: .84, watch: 1.45, glasses: .43 }[l.id];
+    const ratio = l.r;
     const d = Math.hypot((u - l.box[0] - l.box[2] / 2) / l.box[2], (v - l.box[1] - l.box[2] * ratio / 2) / (l.box[2] * ratio));
     const inside = u > l.box[0] && u < l.box[0] + l.box[2] && v > l.box[1] && v < l.box[1] + l.box[2] * ratio;
     if (inside || d < bd) { bd = inside ? -1 : d; best = l; }   // the front-most product under the lens wins
