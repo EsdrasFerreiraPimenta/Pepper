@@ -58,7 +58,6 @@ svg.ico,.hero-proof svg{fill:none;stroke:var(--green);stroke-width:1.600;stroke-
 .lens[data-state=alert]:before,.lens[data-state=alert]:after{background:#ff4d5e}
 #stage-x .suspect img{filter:hue-rotate(196deg) saturate(2.600) brightness(1.150)}
 .mark{position:absolute;width:22px;height:22px;margin:-11px;border:2px solid #ff4d5e;border-radius:50%;box-shadow:0 0 12px #ff4d5e,inset 0 0 8px #ff4d5e;animation:mark 1.300s ease-in-out infinite alternate}@keyframes mark{to{transform:scale(1.350)}}
-.demo-note{position:absolute;z-index:5;right:var(--gut);bottom:12px;font-size:13px;color:#a9b8c9;text-align:right;text-shadow:0 0 8px #03070f}
 .hero-copy{position:absolute;z-index:5;left:max(var(--gut),calc((100vw - 1600px)/2));top:calc(50% + 28px);transform:translateY(-50%);width:min(52vw,820px);pointer-events:none}.hero-copy a{pointer-events:auto}
 .eyebrow{font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#dfe8f1}.eyebrow i{font-style:normal;color:var(--green);padding:0 .5em}
 h1{font-size:clamp(38px,min(4.600vw,8.600svh),82px);line-height:1.03;letter-spacing:-.035em;font-weight:700;margin:20px 0 22px;text-shadow:0 2px 30px #03070f}
@@ -171,7 +170,6 @@ h1 span{display:block;overflow:clip;overflow-clip-margin:.12em}h1 b{display:bloc
   .js .hero{height:150svh}.hero-copy{top:calc(var(--head) + 3svh);transform:none;width:auto;right:var(--gut)}
   h1{font-size:clamp(32px,min(9.600vw,6.200svh),64px);margin:14px 0}.eyebrow{font-size:13px;letter-spacing:.05em}.lead{margin-bottom:20px}.hero-proof{display:none}
   .stage{--sw:min(118vw,72svh);right:max(-8vw,calc((100vw - var(--sw))/2));bottom:5svh}
-  .demo-note{left:var(--gut);text-align:center;font-size:12px}
   .beams{position:absolute;inset:0;mask:linear-gradient(transparent 42%,#000 64%)}.beams i:nth-child(1){--w:16vw;--x:50vw}.beams i:nth-child(2){--w:5vw;--x:76vw}
   .services-head,.why,.about,.contact-in{grid-template-columns:minmax(0,1fr)}
   .panels{flex-direction:column;height:auto;margin:0;gap:0}.panel,.panel:first-child,.panel:last-child{flex:none;height:300px;transform:none;clip-path:polygon(0 0,100% 26px,100% 100%,0 calc(100% - 26px));margin-bottom:-20px}.panel-img{transform:none;inset:0}.panel-img img{opacity:.85}.panel-txt,.panel:first-child .panel-txt,.panel:last-child .panel-txt{transform:none;left:var(--gut);right:var(--gut);bottom:44px}.panel .ico{width:36px;height:36px;margin-bottom:8px}.panel-txt p,.panel.open p{max-height:none;opacity:1;width:auto;margin-top:6px}.panel:after{border:0!important}

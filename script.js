@@ -111,11 +111,9 @@ function drawHero(p, now) {
     lens.dataset.state = state;
     lensText.replaceChildren();
     if (found) {
-      const head = document.createElement('strong'), note = document.createElement('span');
-      head.textContent = found.suspect ? 'Fake' : 'Reference sample';
-      note.textContent = `${found.label}: used for comparison`;
+      const head = document.createElement('strong');
+      head.textContent = found.suspect ? 'Fake' : 'Original';
       lensText.append(head);
-      if (!found.suspect) lensText.append(note);
     }
   }
   lensText.hidden = !found;
