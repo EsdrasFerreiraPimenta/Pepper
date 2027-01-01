@@ -112,18 +112,14 @@ function drawHero(p, now) {
   const o = p * p, S = W / 100;
   const phone = small.matches;
   for (const l of layers) {
-    const spread = phone ? 0 : o;                               // phones have no room to scatter
+    const spread = o;
     const drift = phone ? .25 : 1;                              // a finger should hit what it touches
     const x = -ptr.x * 38 * l.depth * drift + l.out[0] * spread * S, y = -ptr.y * 24 * l.depth * drift + l.out[1] * spread * S;
     const tf = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${(l.out[2] * spread * 1.6).toFixed(2)}deg) scale(${(1 + spread * .35 * l.depth).toFixed(3)})`;
     for (const el of l.els) el.style.transform = tf;
   }
-  // Phones: as the text leaves, the scene glides to the middle of the screen.
-  const lift = phone ? ease(clamp(p * 1.6)) : 0;
-  const rise = lift * Math.max(0, stage.offsetTop + stage.offsetHeight / 2 - H * .52);
-  for (const s of [stage, stageX]) s.style.translate = phone ? `0 ${(-rise).toFixed(1)}px` : '';
-  copy.style.translate = `0 ${(-p * (phone ? 60 : 34)).toFixed(1)}vh`;
-  copy.style.opacity = clamp(1.25 - p * (phone ? 3.5 : 2));
+  copy.style.translate = `0 ${(-p * 34).toFixed(1)}vh`;
+  copy.style.opacity = clamp(1.25 - p * 2);
 
   // The lens follows the pointer; left alone, it patrols the evidence by itself.
   const s = stage.getBoundingClientRect(), pin = heroPin.getBoundingClientRect(), sx = s.left - pin.left, sy = s.top - pin.top;
