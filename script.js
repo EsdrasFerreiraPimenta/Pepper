@@ -22,20 +22,87 @@ const layers = [
   { id: 'cap',     box: [1870, 1010, 730],  r: .703,  depth: 1.1,  out: [52, 26, 26],    from: ['90%', '40%', '30deg'],   d: .8,  t: 5.6, label: 'Headwear', at: [.5, .5] },
   { id: 'watch',   box: [1580, 950, 420],   r: 1.521, depth: 1.35, out: [14, 48, -40],   from: ['0', '120%', '-40deg'],   d: .95, t: 4.2, label: 'Watch', at: [.5, .5], suspect: true, marks: [[.5, .42], [.5, .87]] },
   { id: 'glasses', box: [820, 1240, 600],   r: .43,   depth: 1.6,  out: [-30, 46, 30],   from: ['-20%', '180%', '20deg'], d: 1.1, t: 4.9, label: 'Eyewear', at: [.3, .5], suspect: true, marks: [[.12, .34], [.72, .42]] },
-  { id: 'tag',     box: [1150, 1330, 520],  r: .564,  depth: 1.9,  out: [-4, 62, -16],   from: ['0', '0', '0'],           d: 0,   t: 1,   label: '' },
+  { id: 'tag',     box: [1150, 1290, 520],  r: .564,  depth: 1.9,  out: [-4, 62, -16],   from: ['0', '0', '0'],           d: 0,   t: 1,   label: '' },
 ];
 const hero = $('.hero'), heroPin = $('.hero-pin'), copy = $('.hero-copy'), stage = $('#stage'), stageX = $('#stage-x'), xray = $('#xray'), lens = $('#lens'), lensText = $('b', lens);
 const pct = (n, of) => n / of * 100 + '%';
 for (const [host, suffix] of [[stage, ''], [stageX, '-x']]) for (const l of layers) {
   const el = document.createElement('div');
   el.className = `layer ${l.id}`;
-  el.style.cssText = `left:${pct(l.box[0], 2616)};top:${pct(l.box[1], 1640)};width:${pct(l.box[2], 2616)};--ix:${l.from[0]};--iy:${l.from[1]};--ir:${l.from[2]};--d:${l.d}s;--t:${l.t}s`;
+  el.style.cssText = `--ix:${l.from[0]};--iy:${l.from[1]};--ir:${l.from[2]};--d:${l.d}s;--t:${l.t}s`;
   if (l.suspect) el.classList.add('suspect');
   const marks = suffix ? (l.marks || []).map(([x, y]) => `<i class="mark" style="left:${x * 100}%;top:${y * 100}%"></i>`).join('') : '';
   el.innerHTML = `<div><img src="assets/img/${l.id}${suffix}.webp" alt="" draggable="false">${marks}</div>`;
   host.append(el);
   (l.els ||= []).push(el);
 }
+
+// Each screen shape has its own scene: item boxes, and the table and plinths they rest on.
+const SCENES = {
+  wide: {
+    w: 2616, h: 1640, boxes: Object.fromEntries(layers.map(l => [l.id, l.box])),
+    table: { back: 1230, front: 1590, face: 130, left: 0, right: 2660, inset: 150 },
+    plinths: [[1740, 2540, 1225, 1500], [1360, 1810, 1275, 1450]],
+    shadows: [[700, 1470, 600], [1140, 1480, 280], [2230, 1500, 340], [1790, 1570, 220], [2140, 1250, 380], [1580, 1292, 210]],
+  },
+  tall: {
+    w: 1500, h: 1290,
+    boxes: { shirt: [420, 0, 660], bag: [905, 330, 590], perfume: [735, 560, 250], shoe: [0, 340, 820], cap: [1010, 815, 480], watch: [755, 745, 260], glasses: [150, 915, 400], tag: [420, 985, 350] },
+    table: { back: 850, front: 1170, face: 120, left: 0, right: 1500, inset: 80 },
+    plinths: [[930, 1480, 925, 1060], [705, 1015, 905, 1040]],
+    shadows: [[430, 960, 370], [350, 1075, 200], [1250, 1135, 220], [885, 1125, 140], [1200, 950, 260], [860, 925, 125]],
+  },
+};
+const table = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+table.setAttribute('class', 'table'); table.setAttribute('aria-hidden', 'true');
+stage.prepend(table);
+
+function tableArt({ w, h, table: t, plinths, shadows }) {
+  const poly = (p, fill) => `<polygon points="${p}" fill="${fill}"/>`;
+  const line = (x1, y1, x2, y2, c, s) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${s}" stroke-linecap="round"/>`;
+  const mid = t.left + (t.right - t.left) * .68, edge = t.front + t.face;
+  return `<defs>
+      <linearGradient id="t-top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#15263e"/><stop offset="1" stop-color="#34527a"/></linearGradient>
+      <linearGradient id="t-face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2f4a"/><stop offset="1" stop-color="#070e1a"/></linearGradient>
+      <radialGradient id="t-shade"><stop offset="0" stop-color="#000" stop-opacity=".85"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+    </defs>`
+    + poly(`${t.left + t.inset},${t.back} ${t.right - t.inset},${t.back} ${t.right},${t.front} ${t.left},${t.front}`, 'url(#t-top)')
+    + line(t.left + t.inset, t.back, t.right - t.inset, t.back, '#6b93c0', 5)
+    + poly(`${t.left},${t.front} ${t.right},${t.front} ${t.right},${edge} ${t.left},${edge}`, 'url(#t-face)')
+    + line(t.left + 6, t.front, mid, t.front, '#1fea5f', 8) + line(mid, t.front, t.right - 6, t.front, '#7a14ff', 8)
+    + plinths.map(([a, b, top, bottom]) =>
+        poly(`${a + 30},${top} ${b - 30},${top} ${b},${top + 40} ${a},${top + 40}`, '#3d5d86')
+        + poly(`${a},${top + 40} ${b},${top + 40} ${b},${bottom} ${a},${bottom}`, 'url(#t-face)')
+        + line(a, top + 40, b, top + 40, '#86aeda', 5)).join('')
+    + shadows.map(([x, y, r]) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${Math.max(22, r * .11)}" fill="url(#t-shade)"/>`).join('');
+}
+
+let scene;
+function layout() {
+  const next = SCENES[small.matches ? 'tall' : 'wide'];
+  if (next !== scene) {
+    scene = next;
+    for (const l of layers) {
+      l.box = scene.boxes[l.id];
+      for (const el of l.els) Object.assign(el.style, { left: pct(l.box[0], scene.w), top: pct(l.box[1], scene.h), width: pct(l.box[2], scene.w) });
+    }
+    table.setAttribute('viewBox', `0 0 ${scene.w} ${scene.h}`);
+    table.innerHTML = tableArt(scene);
+    for (const s of [stage, stageX]) s.style.aspectRatio = `${scene.w} / ${scene.h}`;
+  }
+  // On phones the scene takes exactly the room left under the text, never cropped.
+  if (small.matches) {
+    const top = copy.offsetTop + copy.offsetHeight + 10, H = heroPin.clientHeight, W = heroPin.clientWidth;
+    const width = Math.min(W - 12, Math.max(200, H - top - 14) * scene.w / scene.h);
+    const height = width * scene.h / scene.w;
+    heroPin.style.setProperty('--mw', width + 'px');
+    heroPin.style.setProperty('--ml', (W - width) / 2 + 'px');
+    heroPin.style.setProperty('--mt', top + Math.max(0, H - top - 14 - height) / 2 + 'px');
+  }
+}
+addEventListener('resize', layout);
+document.fonts?.ready.then(layout);
+layout();
 
 const ptr = { x: 0, y: 0, tx: 0, ty: 0, last: -1e9 };          // -0.5..0.5, parallax
 const loupe = { x: innerWidth * .7, y: innerHeight * .5, r: 0 };
@@ -75,33 +142,40 @@ function drawHero(p, now) {
   const W = heroPin.clientWidth, H = heroPin.clientHeight;
   ptr.x += (ptr.tx - ptr.x) * .07; ptr.y += (ptr.ty - ptr.y) * .07;
   const o = p * p, S = W / 100;
+  const phone = small.matches;
   for (const l of layers) {
-    const x = -ptr.x * 38 * l.depth + l.out[0] * o * S, y = -ptr.y * 24 * l.depth + l.out[1] * o * S;
-    const tf = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${(l.out[2] * o * 1.6).toFixed(2)}deg) scale(${(1 + o * .35 * l.depth).toFixed(3)})`;
+    const spread = phone ? 0 : o;                               // phones have no room to scatter
+    const x = -ptr.x * 16 * l.depth + l.out[0] * spread * S, y = -ptr.y * 5 * l.depth + l.out[1] * spread * S;
+    const tf = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${(l.out[2] * spread * 1.6).toFixed(2)}deg) scale(${(1 + spread * .35 * l.depth).toFixed(3)})`;
     for (const el of l.els) el.style.transform = tf;
   }
-  copy.style.translate = `0 ${(-p * 34).toFixed(1)}vh`;
-  copy.style.opacity = clamp(1.25 - p * 2);
+  // Phones: as the text leaves, the scene glides to the middle of the screen.
+  const lift = phone ? ease(clamp(p * 1.6)) : 0;
+  const rise = lift * Math.max(0, stage.offsetTop + stage.offsetHeight / 2 - H * .52);
+  for (const s of [stage, stageX]) s.style.translate = phone ? `0 ${(-rise).toFixed(1)}px` : '';
+  table.style.opacity = phone ? 1 : clamp(1 - p * 2.2);
+  copy.style.translate = `0 ${(-p * (phone ? 60 : 34)).toFixed(1)}vh`;
+  copy.style.opacity = clamp(1.25 - p * (phone ? 3.5 : 2));
 
   // The lens follows the pointer; left alone, it patrols the evidence by itself.
   const s = stage.getBoundingClientRect(), pin = heroPin.getBoundingClientRect(), sx = s.left - pin.left, sy = s.top - pin.top;
   const idle = still || now - ptr.last > 2600, t = still ? 1.2 : now / 1000;
   // Left alone, it visits one product after another.
   const stop = tour[still ? 0 : Math.floor(t / 3.2) % tour.length];
-  const gx = idle ? sx + s.width * (stop.box[0] + stop.box[2] * stop.at[0]) / 2616 : ptr.mx;
-  const gy = idle ? sy + s.height * (stop.box[1] + stop.box[2] * stop.r * stop.at[1]) / 1640 : ptr.my;
+  const gx = idle ? sx + s.width * (stop.box[0] + stop.box[2] * stop.at[0]) / scene.w : ptr.mx;
+  const gy = idle ? sy + s.height * (stop.box[1] + stop.box[2] * stop.r * stop.at[1]) / scene.h : ptr.my;
   const k = still ? 1 : idle ? .06 : .16;
   loupe.x += (gx - loupe.x) * k; loupe.y += (gy - loupe.y) * k;
-  const over = loupe.x > sx - 40 && loupe.y > sy - 60;         // stay off the headline
-  const want = (still || now > 2500) && over && p < .55 ? Math.min(W * (small.matches ? .21 : .28), H * .19, 165) : 0;
+  const over = loupe.x > sx - 40 && loupe.y > sy - (phone ? 10 : 60);         // stay off the headline
+  const want = (still || now > 2500) && over && p < .55 ? Math.min(W * (small.matches ? .19 : .28), H * .19, 165) : 0;
   loupe.r += (want - loupe.r) * (still ? 1 : .1);
   const r = loupe.r < 1 ? 0 : loupe.r;
   heroPin.style.setProperty('--lx', loupe.x.toFixed(1) + 'px'); heroPin.style.setProperty('--ly', loupe.y.toFixed(1) + 'px');
   heroPin.style.setProperty('--r', r.toFixed(1) + 'px');
   lens.style.opacity = r ? 1 : 0;
   stageX.style.transformOrigin = `${loupe.x - sx}px ${loupe.y - sy}px`;
-  stageX.style.transform = 'scale(1.22)';
-  const u = (loupe.x - sx) / s.width * 2616, v = (loupe.y - sy) / s.height * 1640;
+  stageX.style.scale = '1.22';
+  const u = (loupe.x - sx) / s.width * scene.w, v = (loupe.y - sy) / s.height * scene.h;
   let found = null;
   for (const l of layers) if (l.label && hits(l, u, v)) found = l;   // the front-most one wins
   const state = !found ? '' : found.suspect ? 'alert' : 'clear';
