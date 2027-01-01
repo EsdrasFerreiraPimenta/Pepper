@@ -225,7 +225,7 @@ function drawMap(p) {
 }
 
 // ---------- One loop drives everything tied to scroll ----------
-const header = $('.site-header');
+const header = $('.site-header'), seams = $$('.seam');
 const through = el => { const b = el.getBoundingClientRect(); return clamp(-b.top / Math.max(1, b.height - innerHeight)); };
 const near = el => { const b = el.getBoundingClientRect(); return b.bottom > -50 && b.top < innerHeight + 50; };
 const pass = el => { const b = el.getBoundingClientRect(); return clamp((innerHeight - b.top) / (innerHeight + b.height)); };
@@ -235,6 +235,7 @@ function frame(now) {
   if (near(hero)) drawHero(still ? 0 : through(hero), now);
   if (near(proc)) { pp += (through(proc) - pp) * .14; drawProcess(pp); } else pp = through(proc);
   if (near(cov)) { pm += (through(cov) - pm) * .12; drawMap(pm); } else pm = through(cov);
+  for (const s of seams) if (near(s)) s.style.setProperty('--s', ease(clamp((innerHeight - s.getBoundingClientRect().top) / (innerHeight * .55))).toFixed(3));
   if (near(lit)) { const n = clamp((pass(lit) - .18) / .4) * words.length; litWords.forEach((s, i) => s.classList.toggle('on', i < n)); }
   if (near(watch)) watch.style.transform = `rotate(${(pass(watch) * 50 - 25).toFixed(2)}deg)`;
   if (near(aboutImg)) aboutImg.style.transform = `translateY(${(pass(aboutImg) * 18 - 9).toFixed(2)}%)`;
