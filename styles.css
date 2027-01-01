@@ -30,15 +30,17 @@ svg.ico,.hero-proof svg{fill:none;stroke:var(--green);stroke-width:1.600;stroke-
 /* Hero */
 .js .hero{height:175svh}
 .hero-pin{position:sticky;top:0;height:100svh;min-height:640px;overflow:hidden;background:radial-gradient(ellipse at 78% 38%,#10264a,transparent 52%),linear-gradient(#03070f 70%,#050d18)}
-.hero-pin:after{content:"";position:absolute;inset:auto 0 0;height:10%;background:linear-gradient(transparent,var(--bg));pointer-events:none;z-index:1}
+.hero-pin:after{content:"";position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(transparent,var(--bg));pointer-events:none;z-index:1}
 .beams i{position:absolute;top:-20%;height:140%;width:var(--w);left:var(--x);background:linear-gradient(var(--c) 10%,transparent 85%);transform:skewX(-31deg);transform-origin:top;animation:beam 1.400s var(--d) var(--ease) both,sway 9s var(--d) ease-in-out infinite alternate}
 .beams i:nth-child(1){--w:9vw;--x:60vw;--c:#0c9c4a;--d:.1s}.beams i:nth-child(2){--w:2.600vw;--x:73vw;--c:#6a12ee;--d:.25s}.beams i:nth-child(3){--w:6vw;--x:82vw;--c:#0a6b46;--d:.4s}.beams i:nth-child(4){--w:4vw;--x:108vw;--c:#7a14ff;--d:.55s}
 @keyframes beam{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
 @keyframes sway{to{translate:-3vw 0}}
-.stage{position:absolute;--sw:min(65vw,calc((100svh - 90px)*1.450));width:var(--sw);aspect-ratio:2616/1640;right:max(-1vw,calc((100vw - 1720px)/2));bottom:9svh}.table{position:absolute;inset:0;width:100%;height:100%;overflow:visible;animation:table-in 1s .2s both}@keyframes table-in{from{opacity:0}}
+.stage{position:absolute;--sw:min(65vw,calc((100svh - 90px)*1.450));width:var(--sw);aspect-ratio:2616/1640;right:max(-1vw,calc((100vw - 1720px)/2));bottom:7svh}
 .layer{position:absolute;will-change:transform}
 .layer>div{animation:drop 1.100s var(--d) var(--ease) both}
-.layer img{width:100%}
+.layer img{width:100%;animation:bob var(--t) ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(-.500%)}to{transform:translateY(1.200%) rotate(.6deg)}}
+.layer.tag img{animation:none}
 @keyframes drop{from{opacity:0;transform:translate(var(--ix),var(--iy)) rotate(var(--ir)) scale(1.250)}40%{opacity:1}to{opacity:1;transform:none}}
 .layer.tag>div{animation:stamp .55s 1.650s cubic-bezier(.5,0,.8,.4) both}@keyframes stamp{from{opacity:0;transform:scale(2.900) rotate(-24deg)}35%{opacity:1}80%{transform:scale(.95)}to{opacity:1;transform:none}}
 .stage{animation:thud .4s 2.120s linear}

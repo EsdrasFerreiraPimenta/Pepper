@@ -37,46 +37,16 @@ for (const [host, suffix] of [[stage, ''], [stageX, '-x']]) for (const l of laye
   (l.els ||= []).push(el);
 }
 
-// Each screen shape has its own scene: item boxes, and the table and plinths they rest on.
+// Each screen shape has its own scene: item boxes.
 const SCENES = {
   wide: {
     w: 2616, h: 1640, boxes: Object.fromEntries(layers.map(l => [l.id, l.box])),
-    table: { back: 1230, front: 1590, face: 130, left: 0, right: 2660, inset: 150 },
-    plinths: [[1740, 2540, 1225, 1500], [1360, 1810, 1275, 1450]],
-    shadows: [[700, 1470, 600], [1140, 1480, 280], [2230, 1500, 340], [1790, 1570, 220], [2140, 1250, 380], [1580, 1292, 210]],
   },
   tall: {
     w: 1500, h: 1290,
     boxes: { shirt: [420, 0, 660], bag: [905, 330, 590], perfume: [735, 560, 250], shoe: [0, 340, 820], cap: [1010, 815, 480], watch: [755, 745, 260], glasses: [150, 915, 400], tag: [420, 985, 350] },
-    table: { back: 850, front: 1170, face: 120, left: 0, right: 1500, inset: 80 },
-    plinths: [[930, 1480, 925, 1060], [705, 1015, 905, 1040]],
-    shadows: [[430, 960, 370], [350, 1075, 200], [1250, 1135, 220], [885, 1125, 140], [1200, 950, 260], [860, 925, 125]],
   },
 };
-const table = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-table.setAttribute('class', 'table'); table.setAttribute('aria-hidden', 'true');
-stage.prepend(table);
-
-function tableArt({ w, h, table: t, plinths, shadows }) {
-  const poly = (p, fill) => `<polygon points="${p}" fill="${fill}"/>`;
-  const line = (x1, y1, x2, y2, c, s) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${s}" stroke-linecap="round"/>`;
-  const mid = t.left + (t.right - t.left) * .68, edge = t.front + t.face;
-  return `<defs>
-      <linearGradient id="t-top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#15263e"/><stop offset="1" stop-color="#34527a"/></linearGradient>
-      <linearGradient id="t-face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2f4a"/><stop offset="1" stop-color="#070e1a"/></linearGradient>
-      <radialGradient id="t-shade"><stop offset="0" stop-color="#000" stop-opacity=".85"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
-    </defs>`
-    + poly(`${t.left + t.inset},${t.back} ${t.right - t.inset},${t.back} ${t.right},${t.front} ${t.left},${t.front}`, 'url(#t-top)')
-    + line(t.left + t.inset, t.back, t.right - t.inset, t.back, '#6b93c0', 5)
-    + poly(`${t.left},${t.front} ${t.right},${t.front} ${t.right},${edge} ${t.left},${edge}`, 'url(#t-face)')
-    + line(t.left + 6, t.front, mid, t.front, '#1fea5f', 8) + line(mid, t.front, t.right - 6, t.front, '#7a14ff', 8)
-    + plinths.map(([a, b, top, bottom]) =>
-        poly(`${a + 30},${top} ${b - 30},${top} ${b},${top + 40} ${a},${top + 40}`, '#3d5d86')
-        + poly(`${a},${top + 40} ${b},${top + 40} ${b},${bottom} ${a},${bottom}`, 'url(#t-face)')
-        + line(a, top + 40, b, top + 40, '#86aeda', 5)).join('')
-    + shadows.map(([x, y, r]) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${Math.max(22, r * .11)}" fill="url(#t-shade)"/>`).join('');
-}
-
 let scene;
 function layout() {
   const next = SCENES[small.matches ? 'tall' : 'wide'];
@@ -86,8 +56,6 @@ function layout() {
       l.box = scene.boxes[l.id];
       for (const el of l.els) Object.assign(el.style, { left: pct(l.box[0], scene.w), top: pct(l.box[1], scene.h), width: pct(l.box[2], scene.w) });
     }
-    table.setAttribute('viewBox', `0 0 ${scene.w} ${scene.h}`);
-    table.innerHTML = tableArt(scene);
     for (const s of [stage, stageX]) s.style.aspectRatio = `${scene.w} / ${scene.h}`;
   }
   // On phones the scene takes exactly the room left under the text, never cropped.
@@ -145,7 +113,8 @@ function drawHero(p, now) {
   const phone = small.matches;
   for (const l of layers) {
     const spread = phone ? 0 : o;                               // phones have no room to scatter
-    const x = -ptr.x * 16 * l.depth + l.out[0] * spread * S, y = -ptr.y * 5 * l.depth + l.out[1] * spread * S;
+    const drift = phone ? .25 : 1;                              // a finger should hit what it touches
+    const x = -ptr.x * 38 * l.depth * drift + l.out[0] * spread * S, y = -ptr.y * 24 * l.depth * drift + l.out[1] * spread * S;
     const tf = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${(l.out[2] * spread * 1.6).toFixed(2)}deg) scale(${(1 + spread * .35 * l.depth).toFixed(3)})`;
     for (const el of l.els) el.style.transform = tf;
   }
@@ -153,7 +122,6 @@ function drawHero(p, now) {
   const lift = phone ? ease(clamp(p * 1.6)) : 0;
   const rise = lift * Math.max(0, stage.offsetTop + stage.offsetHeight / 2 - H * .52);
   for (const s of [stage, stageX]) s.style.translate = phone ? `0 ${(-rise).toFixed(1)}px` : '';
-  table.style.opacity = phone ? 1 : clamp(1 - p * 2.2);
   copy.style.translate = `0 ${(-p * (phone ? 60 : 34)).toFixed(1)}vh`;
   copy.style.opacity = clamp(1.25 - p * (phone ? 3.5 : 2));
 
