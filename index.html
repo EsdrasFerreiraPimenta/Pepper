@@ -47,7 +47,6 @@
       <a href="#services">Services</a>
       <a href="#process">How we work</a>
       <a href="#coverage">Coverage</a>
-      <a href="#counterfeit-map">Map</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -149,54 +148,6 @@
       </div>
     </section>
 
-    <!-- COUNTERFEIT MAP. Data and behaviour: counterfeit-map.js -->
-    <section class="cmap shell" id="counterfeit-map">
-      <div class="cmap-head reveal">
-        <p class="eyebrow">Brazil Field Intelligence <i>/</i> Market monitoring</p>
-        <h2>Brazil Counterfeit Map</h2>
-        <p>Explore documented counterfeit activity across Brazil. Discover regional patterns, product segments and manufacturing, distribution and retail activity.</p>
-      </div>
-      <div class="cmap-layout">
-        <div class="cmap-panel">
-          <div class="cmap-toolbar"><span>Geographic intelligence</span><span class="cmap-status">Documented locations</span></div>
-          <div class="cmap-filters" role="group" aria-label="Product segment">
-            <button type="button" class="cmap-filter" data-filter="all" aria-pressed="true">All segments</button>
-            <button type="button" class="cmap-filter" data-filter="apparel" aria-pressed="false">Apparel</button>
-            <button type="button" class="cmap-filter" data-filter="footwear" aria-pressed="false">Footwear</button>
-            <button type="button" class="cmap-filter" data-filter="accessories" aria-pressed="false">Accessories</button>
-          </div>
-          <div class="cmap-stage">
-            <svg viewBox="0 0 613 639" aria-label="Map of Brazil with documented locations">
-              <path class="cmap-land" id="cmap-land"/>
-              <g id="cmap-markers"></g>
-            </svg>
-            <p class="cmap-none" id="cmap-none" role="status" hidden></p>
-          </div>
-          <ul class="cmap-legend"><li class="production">Production</li><li class="distribution">Distribution</li><li class="retail">Retail</li></ul>
-        </div>
-        <aside class="cmap-city" id="cmap-city" aria-live="polite">
-          <div id="cmap-empty">
-            <svg class="ico"><use href="#i-pin"/></svg>
-            <h3>Explore the map</h3>
-            <p>Select a location to discover its associated counterfeit product segments.</p>
-          </div>
-          <div id="cmap-content" hidden>
-            <p class="cmap-state" id="city-state"></p>
-            <h3 id="city-name"></h3>
-            <p class="cmap-category" id="city-category"></p>
-            <p id="city-description"></p>
-            <dl>
-              <dt>Activity type</dt><dd id="city-activity"></dd>
-              <dt>Product segment</dt><dd id="city-segment"></dd>
-              <dt>Evidence status</dt><dd id="city-evidence"></dd>
-            </dl>
-            <div id="city-records"></div>
-          </div>
-        </aside>
-      </div>
-      <p class="cmap-note"><strong>Intelligence note</strong>Geographic records represent documented occurrences. They do not imply that all businesses or commercial activities in a listed location are involved in counterfeiting.</p>
-    </section>
-
     <!-- SECTION 6: ABOUT -->
     <section class="about" id="about">
       <div class="about-img"><img id="about-img" src="assets/img/brasilia.webp" alt="Cathedral of Brasília at dusk" width="758" height="1130" loading="lazy"></div>
@@ -241,6 +192,5 @@
   </footer>
   <script src="map.js"></script>
   <script src="script.js"></script>
-  <script src="counterfeit-map.js"></script>
 </body>
 </html>
