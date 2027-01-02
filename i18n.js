@@ -140,6 +140,14 @@ const DICT = {
   'Independent field investigations, test purchases and anti-counterfeiting support in Brazil.': [
     'Investigaciones de campo independientes, compras de prueba y apoyo contra la falsificación en Brasil.',
     'Investigações de campo independentes, compras de teste e combate à falsificação no Brasil.'],
+
+  // Founder credentials
+  'Master\'s degree': ['Maestría', 'Mestrado'],
+  'Intellectual Property and Technology Transfer for Innovation, PROFNIT, State University of Maringá (UEM)': ['Propiedad Intelectual y Transferencia de Tecnología para la Innovación, PROFNIT, Universidad Estatal de Maringá (UEM)', 'Propriedade Intelectual e Transferência de Tecnologia para a Inovação, PROFNIT, Universidade Estadual de Maringá (UEM)'],
+  'Specialization': ['Especialización', 'Especialização'],
+  'Business Law and Intellectual Property': ['Derecho Empresarial y Propiedad Intelectual', 'Direito Empresarial e Propriedade Intelectual'],
+  'Law degree': ['Título en Derecho', 'Graduação em Direito'],
+  'State University of Londrina (UEL)': ['Universidad Estatal de Londrina (UEL)', 'Universidade Estadual de Londrina (UEL)'],
 };
 
 const LANGS = ['en', 'es', 'pt'];

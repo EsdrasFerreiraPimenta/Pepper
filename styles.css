@@ -163,6 +163,9 @@ html:not([lang=en]) h1{font-size:clamp(36px,min(4.100vw,7.800svh),74px)}
 .about-img{height:min(100svh,820px);overflow:hidden;mask:linear-gradient(transparent,#000 16%,#000 82%,transparent);clip-path:polygon(0 0,100% 0,72% 100%,0 100%);position:relative}
 .about-img img{position:absolute;left:0;top:-14%;width:100%;height:128%;object-fit:cover;object-position:50% 30%}
 .about-copy{padding:44px var(--gut) 44px 2vw}.about-copy h2{font-size:clamp(32px,3.700vw,54px);margin:28px 0 24px}.about-copy p{color:#c6d2de;max-width:34em;margin-bottom:14px}.about-copy strong{color:#fff}.about-mark{width:84px;height:100px}
+.creds{margin-top:26px;max-width:34em;border-top:1px solid var(--line)}.creds li{padding:13px 0 13px 20px;border-bottom:1px solid var(--line);position:relative}
+.creds li:before{content:"";position:absolute;left:0;top:21px;width:8px;height:8px;border-radius:50%;background:var(--green)}
+.creds strong{display:block;color:#fff}.creds span{color:#c6d2de;font-size:15px}
 
 /* Contact */
 .contact{position:relative;overflow:hidden}
