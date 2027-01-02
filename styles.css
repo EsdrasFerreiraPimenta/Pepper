@@ -233,7 +233,7 @@ h1{line-height:1.02}h1 .g{font-style:italic}
 .who{margin-top:calc(var(--u) * 1.500)}.who strong{display:block;font-size:clamp(24px,calc(var(--u) * 4),36px);line-height:1.1}.who span{display:block;margin-top:2px;font-size:15px;color:var(--green)}
 .creds{display:flex;flex-direction:column;gap:calc(var(--u) * 2.200);margin-top:calc(var(--u) * 3.400)}
 .creds em{display:block;font:italic 400 16px/1.2 var(--serif);color:var(--green)}
-.creds b{display:block;margin-top:3px;font:500 clamp(17px,calc(var(--u) * 2.500),22px)/1.2 var(--serif)}
+.creds b{display:block;margin-top:3px;font:400 clamp(21px,calc(var(--u) * 3.200),30px)/1.14 var(--serif)}
 .creds span{display:block;margin-top:3px;font-size:12px;font-weight:600;letter-spacing:.08em;color:#a9b8c9}
 
 /* Phones and upright tablets: the photo fills the top, the text sits over its lower part */
@@ -246,5 +246,5 @@ h1{line-height:1.02}h1 .g{font-style:italic}
   .about-info h2{font-size:clamp(40px,calc(var(--u) * 7.500),68px)}
   .who{margin-top:calc(var(--u) * .6)}.who strong{font-size:clamp(22px,calc(var(--u) * 3.400),30px)}.who span{font-size:14px}
   .creds{gap:calc(var(--u) * 1.300);margin-top:calc(var(--u) * 1.800)}
-  .creds em{font-size:14px}.creds b{font-size:clamp(15px,calc(var(--u) * 2.200),19px);margin-top:1px}.creds span{font-size:11px;margin-top:1px}
+  .creds em{font-size:14px}.creds b{font-size:clamp(18px,calc(var(--u) * 2.800),25px);margin-top:1px}.creds span{font-size:11px;margin-top:1px}
 }
