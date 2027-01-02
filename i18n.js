@@ -148,6 +148,8 @@ const DICT = {
   'Business Law and Intellectual Property': ['Derecho Empresarial y Propiedad Intelectual', 'Direito Empresarial e Propriedade Intelectual'],
   'Law degree': ['Título en Derecho', 'Graduação em Direito'],
   'State University of Londrina (UEL)': ['Universidad Estatal de Londrina (UEL)', 'Universidade Estadual de Londrina (UEL)'],
+  'Bar registration': ['Colegiatura', 'Inscrição na OAB'],
+  'Brazilian Bar Association, OAB/PR 95.279': ['Orden de Abogados de Brasil, OAB/PR 95.279', 'Ordem dos Advogados do Brasil, OAB/PR 95.279'],
 };
 
 const LANGS = ['en', 'es', 'pt'];
