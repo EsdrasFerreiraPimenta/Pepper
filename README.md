@@ -18,6 +18,6 @@ Site estático (HTML, CSS e JavaScript, sem build). Para ver localmente: `python
 
 ## Antes de publicar
 
-- Confirme que `info@brazilfieldintelligence.com` existe (aparece em `index.html`, nos dados estruturados e em `script.js`).
+- O e-mail de contato aparece em `index.html`, nos dados estruturados e em `script.js`, além de `llms.txt`.
 - O formulário abre o aplicativo de e-mail do visitante. Para receber direto, ligue o envio em `script.js` a um serviço de formulários.
 - Confirme os direitos de uso das imagens e revise as afirmações, os serviços e a cobertura.

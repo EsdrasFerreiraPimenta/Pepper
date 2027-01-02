@@ -14,7 +14,7 @@ if site and not site.startswith('https://'):
 
 shutil.rmtree(dist, ignore_errors=True)
 dist.mkdir()
-for name in ['index.html', '404.html', 'styles.css', 'script.js', 'i18n.js', 'map.js', 'favicon.ico', '_headers']:
+for name in ['index.html', '404.html', 'llms.txt', 'styles.css', 'script.js', 'i18n.js', 'map.js', 'favicon.ico', '_headers']:
     shutil.copy(root / name, dist / name)
 shutil.copytree(root / 'assets', dist / 'assets')
 

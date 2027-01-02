@@ -300,7 +300,7 @@ portrait.addEventListener('click', () => { if (pointer !== 'mouse') toggleColour
 // Replace with a request to your form service when there is one.
 $('#contact-form').addEventListener('submit', e => {
   e.preventDefault();
-  const d = new FormData(e.target), to = 'info@brazilfieldintelligence.com';
+  const d = new FormData(e.target), to = 'esdrasferreirapimenta@gmail.com';
   const body = `${tr('Name')}: ${d.get('name')}\n${tr('Company')}: ${d.get('company') || '-'}\n${tr('Email')}: ${d.get('email')}\n\n${d.get('message')}`;
   location.href = `mailto:${to}?subject=${encodeURIComponent(tr('Investigation inquiry'))}&body=${encodeURIComponent(body)}`;
   $('#form-note').textContent = `${tr('Finish sending in your email app. If it did not open, write to')} ${to}.`;
