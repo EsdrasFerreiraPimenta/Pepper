@@ -254,14 +254,6 @@ if (still) {                                                    // finished stat
   proc.dataset.step = 3; litWords.forEach(s => s.classList.add('on')); addEventListener('resize', once); addEventListener('load', once); once();
 } else requestAnimationFrame(frame);
 
-// ---------- Sample report ----------
-const report = $('#report');
-const openReport = () => { report.showModal(); $('#report-pages').scrollTop = 0; };
-$('#report-open').addEventListener('click', openReport);
-$('.sample-thumb').addEventListener('click', openReport);
-$('#report-close').addEventListener('click', () => report.close());
-report.addEventListener('click', e => { if (e.target === report) report.close(); });
-
 // ---------- Contact ----------
 // Replace with a request to your form service when there is one.
 $('#contact-form').addEventListener('submit', e => {
