@@ -136,21 +136,18 @@ const DICT = {
   // Founder credentials
   'Master\'s degree': ['Maestría', 'Mestrado'],
   'Specialization': ['Especialización', 'Especialização'],
-  'Business Law and Intellectual Property': ['Derecho Empresarial y Propiedad Intelectual', 'Direito Empresarial e Propriedade Intelectual'],
   'Law degree': ['Título en Derecho', 'Graduação em Direito'],
-  'Bar registration': ['Colegiatura', 'Inscrição na OAB'],
 
   // About
-  'Global perspective.': ['Perspectiva global.', 'Visão global.'],
-  'Independent field intelligence, market investigations and anti-counterfeiting support across Brazil.': [
-    'Inteligencia de campo independiente, investigaciones de mercado y apoyo contra la falsificación en todo Brasil.',
-    'Inteligência de campo independente, investigações de mercado e combate à falsificação em todo o Brasil.'],
-  'Professional credentials': ['Credenciales profesionales', 'Credenciais profissionais'],
-  'Intellectual Property and Technology Transfer for Innovation': [
-    'Propiedad Intelectual y Transferencia de Tecnología para la Innovación',
-    'Propriedade Intelectual e Transferência de Tecnologia para a Inovação'],
-  'State University of Londrina': ['Universidad Estatal de Londrina', 'Universidade Estadual de Londrina'],
-  'Brazilian Bar Association': ['Orden de Abogados de Brasil', 'Ordem dos Advogados do Brasil'],
+  'Show the photograph in colour': ['Ver la fotografía en color', 'Ver a fotografia colorida'],
+  'Founder · Brazil Field Intelligence': ['Fundador · Brazil Field Intelligence', 'Fundador · Brazil Field Intelligence'],
+  'Intellectual Property and Technology Transfer for Innovation.': [
+    'Propiedad Intelectual y Transferencia de Tecnología para la Innovación.',
+    'Propriedade Intelectual e Transferência de Tecnologia para a Inovação.'],
+  'State University of Maringá (UEM) · PROFNIT.': ['Universidad Estatal de Maringá (UEM) · PROFNIT.', 'Universidade Estadual de Maringá (UEM) · PROFNIT.'],
+  'Business Law and Intellectual Property.': ['Derecho Empresarial y Propiedad Intelectual.', 'Direito Empresarial e Propriedade Intelectual.'],
+  'State University of Londrina (UEL).': ['Universidad Estatal de Londrina (UEL).', 'Universidade Estadual de Londrina (UEL).'],
+  'Professional registration': ['Inscripción profesional', 'Registro profissional'],
 };
 
 const LANGS = ['en', 'es', 'pt'];

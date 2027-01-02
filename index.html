@@ -165,24 +165,22 @@
 
     <div class="seam" aria-hidden="true"></div>
 
-    <!-- SECTION 6: ABOUT -->
-    <section class="about shell" id="about">
-      <div class="about-grid">
-        <h2 class="about-title anim"><span><b>Local knowledge.</b></span> <span><b>Global perspective.</b></span></h2>
-        <figure class="about-photo anim" id="about-photo">
-          <div><img src="assets/img/founder.webp" alt="Esdras Ferreira Pimenta" width="864" height="1152" loading="lazy"></div>
-          <figcaption><strong>Esdras Ferreira Pimenta</strong><span>Founder, Brazil Field Intelligence</span></figcaption>
-        </figure>
-        <p class="about-intro anim">Independent field intelligence, market investigations and anti-counterfeiting support across Brazil.</p>
-        <div class="about-creds">
-          <h3 class="anim">Professional credentials</h3>
-          <ul>
-          <li class="anim" style="--d:0ms"><span class="cred-type">Master's degree</span><span class="cred-title">Intellectual Property and Technology Transfer for Innovation</span><span class="cred-org">UEM</span></li>
-          <li class="anim" style="--d:110ms"><span class="cred-type">Specialization</span><span class="cred-title">Business Law and Intellectual Property</span></li>
-          <li class="anim" style="--d:220ms"><span class="cred-type">Law degree</span><span class="cred-title">State University of Londrina</span><span class="cred-org">UEL</span></li>
-          <li class="anim" style="--d:330ms"><span class="cred-type">Bar registration</span><span class="cred-title">Brazilian Bar Association</span><span class="cred-org">OAB/PR 95.279</span></li>
-          </ul>
-        </div>
+    <!-- SECTION 6: ABOUT. The portrait turns to colour on hover, or on tap. -->
+    <section class="about" id="about">
+      <div class="about-portrait anim" id="portrait" role="button" tabindex="0" aria-pressed="false" aria-label="Show the photograph in colour">
+        <div class="portrait-fade"><img src="assets/img/founder.webp" alt="Esdras Ferreira Pimenta" width="864" height="1152" loading="lazy"></div>
+      </div>
+      <div class="about-info">
+        <header class="anim">
+          <h2>Esdras Ferreira Pimenta</h2>
+          <p>Founder · Brazil Field Intelligence</p>
+        </header>
+        <dl>
+          <div class="lead-cred anim" style="--d:150ms"><dt>Master's degree</dt><dd><span class="what">Intellectual Property and Technology Transfer for Innovation.</span><span class="where">State University of Maringá (UEM) · PROFNIT.</span></dd></div>
+          <div class="cred anim" style="--d:260ms"><dt>Specialization</dt><dd><span class="what">Business Law and Intellectual Property.</span></dd></div>
+          <div class="cred anim" style="--d:370ms"><dt>Law degree</dt><dd><span class="what">State University of Londrina (UEL).</span></dd></div>
+          <div class="cred anim" style="--d:480ms"><dt>Professional registration</dt><dd><span class="what">OAB/PR 95.279.</span></dd></div>
+        </dl>
       </div>
     </section>
 
