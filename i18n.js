@@ -93,14 +93,6 @@ const DICT = {
     'Podemos evaluar otras localidades según las necesidades del proyecto y la viabilidad operativa.',
     'Outras localidades podem ser avaliadas conforme o projeto e a viabilidade operacional.'],
 
-  'An independent local partner for international investigations.': ['Un aliado local independiente para investigaciones internacionales.', 'Um parceiro local independente para investigações internacionais.'],
-  'Brazil Field Intelligence is an independent operation focused on field investigations, market intelligence and anti-counterfeiting support in Brazil.': [
-    'Brazil Field Intelligence es una operación independiente dedicada a investigaciones de campo, inteligencia de mercado y apoyo contra la falsificación en Brasil.',
-    'A Brazil Field Intelligence é uma operação independente voltada a investigações de campo, inteligência de mercado e combate à falsificação no Brasil.'],
-  'Founded by': ['Fundada por', 'Fundada por'],
-  ', a Brazilian attorney with a professional background in intellectual property and innovation.': [
-    ', abogado brasileño con trayectoria en propiedad intelectual e innovación.',
-    ', advogado brasileiro com trajetória em propriedade intelectual e inovação.'],
 
   'Need local support in Brazil?': ['¿Necesita apoyo local en Brasil?', 'Precisa de apoio local no Brasil?'],
   'Tell us about your investigation requirements. We will review the scope and discuss a suitable approach.': [
@@ -143,13 +135,22 @@ const DICT = {
 
   // Founder credentials
   'Master\'s degree': ['Maestría', 'Mestrado'],
-  'Intellectual Property and Technology Transfer for Innovation, PROFNIT, State University of Maringá (UEM)': ['Propiedad Intelectual y Transferencia de Tecnología para la Innovación, PROFNIT, Universidad Estatal de Maringá (UEM)', 'Propriedade Intelectual e Transferência de Tecnologia para a Inovação, PROFNIT, Universidade Estadual de Maringá (UEM)'],
   'Specialization': ['Especialización', 'Especialização'],
   'Business Law and Intellectual Property': ['Derecho Empresarial y Propiedad Intelectual', 'Direito Empresarial e Propriedade Intelectual'],
   'Law degree': ['Título en Derecho', 'Graduação em Direito'],
-  'State University of Londrina (UEL)': ['Universidad Estatal de Londrina (UEL)', 'Universidade Estadual de Londrina (UEL)'],
   'Bar registration': ['Colegiatura', 'Inscrição na OAB'],
-  'Brazilian Bar Association, OAB/PR 95.279': ['Orden de Abogados de Brasil, OAB/PR 95.279', 'Ordem dos Advogados do Brasil, OAB/PR 95.279'],
+
+  // About
+  'Global perspective.': ['Perspectiva global.', 'Visão global.'],
+  'Independent field intelligence, market investigations and anti-counterfeiting support across Brazil.': [
+    'Inteligencia de campo independiente, investigaciones de mercado y apoyo contra la falsificación en todo Brasil.',
+    'Inteligência de campo independente, investigações de mercado e combate à falsificação em todo o Brasil.'],
+  'Professional credentials': ['Credenciales profesionales', 'Credenciais profissionais'],
+  'Intellectual Property and Technology Transfer for Innovation': [
+    'Propiedad Intelectual y Transferencia de Tecnología para la Innovación',
+    'Propriedade Intelectual e Transferência de Tecnologia para a Inovação'],
+  'State University of Londrina': ['Universidad Estatal de Londrina', 'Universidade Estadual de Londrina'],
+  'Brazilian Bar Association': ['Orden de Abogados de Brasil', 'Ordem dos Advogados do Brasil'],
 };
 
 const LANGS = ['en', 'es', 'pt'];
