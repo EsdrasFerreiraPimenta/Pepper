@@ -4,6 +4,15 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const small = matchMedia('(max-width: 820px)');
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ease = t => t * t * (3 - 2 * t);
+// Write a style only when it changes: rewriting it every frame makes the browser recalculate for nothing.
+const written = new WeakMap();
+const put = (el, name, value) => {
+  let seen = written.get(el);
+  if (!seen) written.set(el, seen = {});
+  if (seen[name] === value) return;
+  seen[name] = value;
+  name.startsWith('--') ? el.style.setProperty(name, value) : (el.style[name] = value);
+};
 const { t: tr, onChange } = window.BFI_LANG;
 
 // ---------- Navigation ----------
@@ -27,16 +36,34 @@ const layers = [
 ];
 const hero = $('.hero'), heroPin = $('.hero-pin'), copy = $('.hero-copy'), stage = $('#stage'), stageX = $('#stage-x'), xray = $('#xray'), lens = $('#lens'), lensText = $('b', lens);
 const pct = (n, of) => n / of * 100 + '%';
+// Natural pixel sizes, so the browser can pick the small file on small screens.
+const NATURAL = {shirt: [776, 813], bag: [732, 772], perfume: [481, 704], shoe: [777, 623], cap: [832, 585], watch: [486, 739], glasses: [690, 296], tag: [590, 333]};
 for (const [host, suffix] of [[stage, ''], [stageX, '-x']]) for (const l of layers) {
-  const el = document.createElement('div');
+  const el = document.createElement('div'), inner = document.createElement('div'), img = document.createElement('img');
   el.className = `layer ${l.id}`;
   el.style.cssText = `--ix:${l.from[0]};--iy:${l.from[1]};--ir:${l.from[2]};--d:${l.d}s;--t:${l.t}s`;
   if (l.suspect) el.classList.add('suspect');
-  const marks = suffix ? (l.marks || []).map(([x, y]) => `<i class="mark" style="left:${x * 100}%;top:${y * 100}%"></i>`).join('') : '';
-  el.innerHTML = `<div><img src="assets/img/${l.id}${suffix}.webp" alt="" draggable="false">${marks}</div>`;
+  const [w, h] = NATURAL[l.id], base = `assets/img/${l.id}${suffix}`;
+  Object.assign(img, { alt: '', draggable: false, width: w, height: h, fetchPriority: 'low' });   // the headline comes first
+  img.sizes = `(max-width: 820px) ${Math.round(l.box[2] / 14)}vw, ${Math.round(l.box[2] / 2616 * 65)}vw`;
+  const set = `${base}-sm.webp ${Math.round(w * .55)}w, ${base}.webp ${w}w`;
+  if (suffix) { img.dataset.srcset = set; img.dataset.src = `${base}.webp`; }   // the inspection view waits for the lens
+  else { img.srcset = set; img.src = `${base}.webp`; }
+  inner.append(img);
+  for (const [x, y] of (suffix && l.marks) || []) {
+    const mark = document.createElement('i');
+    mark.className = 'mark';
+    mark.style.left = `${x * 100}%`; mark.style.top = `${y * 100}%`;
+    inner.append(mark);
+  }
+  el.append(inner);
   host.append(el);
   (l.els ||= []).push(el);
 }
+const loadXray = () => $$('img[data-src]', stageX).forEach(img => {
+  img.srcset = img.dataset.srcset; img.src = img.dataset.src;
+  delete img.dataset.src; delete img.dataset.srcset;
+});
 
 // Each screen shape has its own scene: item boxes.
 const SCENES = {
@@ -117,10 +144,10 @@ function drawHero(p, now) {
     const drift = phone ? .25 : 1;                              // a finger should hit what it touches
     const x = -ptr.x * 38 * l.depth * drift + l.out[0] * spread * S, y = -ptr.y * 24 * l.depth * drift + l.out[1] * spread * S;
     const tf = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${(l.out[2] * spread * 1.6).toFixed(2)}deg) scale(${(1 + spread * .35 * l.depth).toFixed(3)})`;
-    for (const el of l.els) el.style.transform = tf;
+    for (const el of l.els) put(el, 'transform', tf);
   }
-  copy.style.translate = `0 ${(-p * 34).toFixed(1)}vh`;
-  copy.style.opacity = clamp(1.25 - p * 2);
+  put(copy, 'translate', `0 ${(-p * 34).toFixed(1)}vh`);
+  put(copy, 'opacity', String(clamp(1.25 - p * 2)));
 
   // The lens follows the pointer; left alone, it patrols the evidence by itself.
   const s = stage.getBoundingClientRect(), pin = heroPin.getBoundingClientRect(), sx = s.left - pin.left, sy = s.top - pin.top;
@@ -133,13 +160,16 @@ function drawHero(p, now) {
   loupe.x += (gx - loupe.x) * k; loupe.y += (gy - loupe.y) * k;
   const over = loupe.x > sx - 40 && loupe.y > sy - (phone ? 10 : 60);         // stay off the headline
   const want = (still || now > 2500) && over && p < .55 ? Math.min(W * (small.matches ? .19 : .28), H * .19, 165) : 0;
+  if (want) loadXray();
   loupe.r += (want - loupe.r) * (still ? 1 : .1);
   const r = loupe.r < 1 ? 0 : loupe.r;
-  heroPin.style.setProperty('--lx', loupe.x.toFixed(1) + 'px'); heroPin.style.setProperty('--ly', loupe.y.toFixed(1) + 'px');
-  heroPin.style.setProperty('--r', r.toFixed(1) + 'px');
-  lens.style.opacity = r ? 1 : 0;
-  stageX.style.transformOrigin = `${loupe.x - sx}px ${loupe.y - sy}px`;
-  stageX.style.scale = '1.05';
+  for (const el of [xray, lens]) {
+    put(el, '--lx', loupe.x.toFixed(1) + 'px'); put(el, '--ly', loupe.y.toFixed(1) + 'px');
+    put(el, '--r', r.toFixed(1) + 'px');
+  }
+  put(lens, 'opacity', r ? '1' : '0');
+  if (r) put(stageX, 'transformOrigin', `${(loupe.x - sx).toFixed(1)}px ${(loupe.y - sy).toFixed(1)}px`);
+  put(stageX, 'scale', '1.05');
   const u = (loupe.x - sx) / s.width * scene.w, v = (loupe.y - sy) / s.height * scene.h;
   let found = null;
   for (const l of layers) if (l.label && hits(l, u, v)) found = l;   // the front-most one wins
@@ -158,7 +188,7 @@ function drawHero(p, now) {
   lensText.hidden = !found;
   // Keep the verdict on screen.
   const half = lensText.offsetWidth / 2 + 8;
-  lensText.style.marginLeft = (clamp(loupe.x, half, Math.max(half, W - half)) - loupe.x).toFixed(0) + 'px';
+  put(lensText, 'marginLeft', (clamp(loupe.x, half, Math.max(half, W - half)) - loupe.x).toFixed(0) + 'px');
   lens.classList.toggle('above', loupe.y + r + 115 > H);
 }
 
@@ -213,7 +243,12 @@ const cities = [['Cianorte', 333.99, 460.32, 's'], ['Maringá', 344.30, 456.19, 
 const cov = $('#coverage'), covPin = $('.coverage-pin'), map = $('#map'), cityBox = $('#cities');
 $('.m-others').setAttribute('d', BFI_MAP.others); $('.m-pr').setAttribute('d', BFI_MAP.pr);
 $$('.m-net').forEach(n => n.setAttribute('d', 'M' + cities.map(c => c[1] + ' ' + c[2]).join('L')));
-cityBox.innerHTML = cities.map((c, i) => `<div class="city" style="--d:${i * .4}s"><b class="${c[3]}">${c[0]}</b></div>`).join('');
+cities.forEach((c, i) => {
+  const city = document.createElement('div'), name = document.createElement('b');
+  city.className = 'city'; city.style.setProperty('--d', `${i * .4}s`);
+  name.className = c[3]; name.textContent = c[0];
+  city.append(name); cityBox.append(city);
+});
 const pins = $$('.city', cityBox);
 function drawMap(p) {
   const W = covPin.clientWidth, H = covPin.clientHeight, m = small.matches;
@@ -232,17 +267,17 @@ function drawMap(p) {
 }
 
 // ---------- One loop drives everything tied to scroll ----------
-const header = $('.site-header'), seams = $$('.seam');
+const progress = $('.progress'), seams = $$('.seam');
 const through = el => { const b = el.getBoundingClientRect(); return clamp(-b.top / Math.max(1, b.height - innerHeight)); };
 const near = el => { const b = el.getBoundingClientRect(); return b.bottom > -50 && b.top < innerHeight + 50; };
 const pass = el => { const b = el.getBoundingClientRect(); return clamp((innerHeight - b.top) / (innerHeight + b.height)); };
 let pp = 0, pm = 0;
 function frame(now) {
-  header.style.setProperty('--p', scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight));
+  put(progress, '--p', (scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)).toFixed(4));
   if (near(hero)) drawHero(still ? 0 : through(hero), now);
   if (near(proc)) { pp += (through(proc) - pp) * .14; drawProcess(pp); } else pp = through(proc);
   if (near(cov)) { pm += (through(cov) - pm) * .12; drawMap(pm); } else pm = through(cov);
-  for (const s of seams) if (near(s)) s.style.setProperty('--s', ease(clamp((innerHeight - s.getBoundingClientRect().top) / (innerHeight * .55))).toFixed(3));
+  for (const s of seams) if (near(s)) put(s, '--s', ease(clamp((innerHeight - s.getBoundingClientRect().top) / (innerHeight * .55))).toFixed(3));
   if (near(lit)) { const n = clamp((pass(lit) - .18) / .4) * litWords.length; litWords.forEach((s, i) => s.classList.toggle('on', i < n)); }
   if (near(watch)) watch.style.transform = `rotate(${(pass(watch) * 50 - 25).toFixed(2)}deg)`;
   if (near(contactBg)) contactBg.style.transform = `translateY(${(pass(contactBg) * 14 - 7).toFixed(2)}%)`;
@@ -260,7 +295,6 @@ const toggleColour = () => portrait.setAttribute('aria-pressed', portrait.classL
 let pointer = '';
 portrait.addEventListener('pointerdown', e => { pointer = e.pointerType; });
 portrait.addEventListener('click', () => { if (pointer !== 'mouse') toggleColour(); pointer = ''; });
-portrait.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleColour(); } });
 
 // ---------- Contact ----------
 // Replace with a request to your form service when there is one.

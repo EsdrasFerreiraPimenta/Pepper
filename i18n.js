@@ -129,9 +129,6 @@ const DICT = {
   'Open navigation': ['Abrir menú', 'Abrir menu'],
   'Close navigation': ['Cerrar menú', 'Fechar menu'],
   'Chat on WhatsApp': ['Escribir por WhatsApp', 'Conversar no WhatsApp'],
-  'Independent field investigations, test purchases and anti-counterfeiting support in Brazil.': [
-    'Investigaciones de campo independientes, compras de prueba y apoyo contra la falsificación en Brasil.',
-    'Investigações de campo independentes, compras de teste e combate à falsificação no Brasil.'],
 
   // Founder credentials
   'Master\'s degree': ['Maestría', 'Mestrado'],
@@ -147,6 +144,21 @@ const DICT = {
   'Business Law and Intellectual Property': ['Derecho Empresarial y Propiedad Intelectual', 'Direito Empresarial e Propriedade Intelectual'],
   'State University of Londrina': ['Universidad Estatal de Londrina', 'Universidade Estadual de Londrina'],
   'Professional registration': ['Inscripción profesional', 'Registro profissional'],
+
+  // Descriptions
+  'Sneaker being examined': ['Zapatilla en análisis', 'Tênis em análise'],
+  'Main': ['Principal', 'Principal'],
+  'Language': ['Idioma', 'Idioma'],
+  'Quick contact': ['Contacto rápido', 'Contato rápido'],
+  'Sneaker, T-shirt, handbag, perfume bottle, watch, sunglasses and cap on an evidence table, with a cardboard tag stamped FAKE': [
+    'Zapatilla, camiseta, bolso, perfume, reloj, gafas de sol y gorra, con una etiqueta de cartón sellada como FAKE',
+    'Tênis, camiseta, bolsa, perfume, relógio, óculos de sol e boné, com uma etiqueta de papelão carimbada como FAKE'],
+  'Map of Brazil zooming into Paraná: Londrina, Apucarana, Maringá, Arapongas and Cianorte': [
+    'Mapa de Brasil con acercamiento a Paraná: Londrina, Apucarana, Maringá, Arapongas y Cianorte',
+    'Mapa do Brasil aproximando no Paraná: Londrina, Apucarana, Maringá, Arapongas e Cianorte'],
+  'Field investigations, test purchases and anti-counterfeiting support in Brazil for international law firms, IP professionals and brand protection teams.': [
+    'Investigaciones de campo, compras de prueba y apoyo contra la falsificación en Brasil para despachos internacionales, profesionales de PI y equipos de protección de marcas.',
+    'Investigações de campo, compras de teste e combate à falsificação no Brasil para escritórios internacionais, profissionais de PI e equipes de proteção de marcas.'],
 };
 
 const LANGS = ['en', 'es', 'pt'];
@@ -162,8 +174,8 @@ while (walker.nextNode()) {
   const node = walker.currentNode, en = node.nodeValue.trim();
   if (DICT[en] && !node.parentElement.closest('#lit, script, .lang')) texts.push([node, node.nodeValue, en]);
 }
-for (const el of document.querySelectorAll('[placeholder], [aria-label], meta[name="description"]')) {
-  for (const name of ['placeholder', 'aria-label', 'content']) {
+for (const el of document.querySelectorAll('[placeholder], [aria-label], [alt], meta[name="description"]')) {
+  for (const name of ['placeholder', 'aria-label', 'alt', 'content']) {
     const en = el.getAttribute(name);
     if (DICT[en]) attrs.push([el, name, en]);
   }
