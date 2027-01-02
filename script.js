@@ -198,7 +198,7 @@ function relight() {
   litWords = $$('span', lit);
 }
 relight();
-const watch = $('#watch'), aboutImg = $('#about-img'), contactBg = $('.contact-bg');
+const watch = $('#watch'), contactBg = $('.contact-bg');
 const inView = $$('.reveal, .ico, #tag-form');
 if ('IntersectionObserver' in window) {
   const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } }), { threshold: .15 });
@@ -245,7 +245,6 @@ function frame(now) {
   for (const s of seams) if (near(s)) s.style.setProperty('--s', ease(clamp((innerHeight - s.getBoundingClientRect().top) / (innerHeight * .55))).toFixed(3));
   if (near(lit)) { const n = clamp((pass(lit) - .18) / .4) * litWords.length; litWords.forEach((s, i) => s.classList.toggle('on', i < n)); }
   if (near(watch)) watch.style.transform = `rotate(${(pass(watch) * 50 - 25).toFixed(2)}deg)`;
-  if (near(aboutImg)) aboutImg.style.transform = `translateY(${(pass(aboutImg) * 18 - 9).toFixed(2)}%)`;
   if (near(contactBg)) contactBg.style.transform = `translateY(${(pass(contactBg) * 14 - 7).toFixed(2)}%)`;
   requestAnimationFrame(frame);
 }
