@@ -138,16 +138,18 @@ const DICT = {
   'Specialization': ['Especialización', 'Especialização'],
   'Law degree': ['Título en Derecho', 'Graduação em Direito'],
 
-  // About
+  // About ('About' itself is translated with the menu above)
   'Show the photograph in colour': ['Ver la fotografía en color', 'Ver a fotografia colorida'],
   'Founder · Brazil Field Intelligence': ['Fundador · Brazil Field Intelligence', 'Fundador · Brazil Field Intelligence'],
-  'Intellectual Property and Technology Transfer for Innovation.': [
-    'Propiedad Intelectual y Transferencia de Tecnología para la Innovación.',
-    'Propriedade Intelectual e Transferência de Tecnologia para a Inovação.'],
-  'State University of Maringá (UEM) · PROFNIT.': ['Universidad Estatal de Maringá (UEM) · PROFNIT.', 'Universidade Estadual de Maringá (UEM) · PROFNIT.'],
-  'Business Law and Intellectual Property.': ['Derecho Empresarial y Propiedad Intelectual.', 'Direito Empresarial e Propriedade Intelectual.'],
+  'A Brazilian attorney holding a': ['Abogado brasileño con', 'Advogado brasileiro com'],
+  "master's degree in Intellectual Property and Technology Transfer for Innovation": [
+    'maestría en Propiedad Intelectual y Transferencia de Tecnología para la Innovación',
+    'mestrado em Propriedade Intelectual e Transferência de Tecnologia para a Inovação'],
+  'from UEM · PROFNIT.': ['por la UEM · PROFNIT.', 'pela UEM · PROFNIT.'],
+  'Also specialized in': ['También especialista en', 'Também especialista em'],
+  'Business Law and Intellectual Property,': ['Derecho Empresarial y Propiedad Intelectual,', 'Direito Empresarial e Propriedade Intelectual,'],
+  'with a law degree from the': ['y graduado en Derecho por la', 'e graduado em Direito pela'],
   'State University of Londrina (UEL).': ['Universidad Estatal de Londrina (UEL).', 'Universidade Estadual de Londrina (UEL).'],
-  'Professional registration': ['Inscripción profesional', 'Registro profissional'],
 };
 
 const LANGS = ['en', 'es', 'pt'];
