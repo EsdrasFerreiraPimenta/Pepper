@@ -254,3 +254,56 @@ h1{line-height:1.02}h1 .g{font-style:italic}
 .about-info{align-self:stretch;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:calc(var(--u) * 5)}
 .about-info .who{margin-top:calc(var(--u) * 8)}
 @media(max-width:820px){.about-info{align-self:stretch;padding-bottom:calc(var(--u) * 1.800)}.about-info .who{margin-top:calc(var(--u) * 3)}}
+
+/* Every section fits one screen. Sizes follow the screen height (--u), so nothing in a section needs scrolling. */
+.services,.why,.contact{--u:min(1svh,9px);min-height:100svh;scroll-margin-top:calc(var(--head) * -1)}
+.process,.coverage,.hero{scroll-margin-top:calc(var(--head) * -1)}
+.hero-pin{min-height:540px}.coverage-pin{min-height:540px}
+.services{height:100svh;min-height:540px;display:flex;flex-direction:column;padding:calc(var(--head) + var(--u) * 2) 0 calc(var(--u) * 3);background:linear-gradient(transparent,var(--bg) 10svh)}
+.services-head{margin-bottom:calc(var(--u) * 3)}.services-head h2{font-size:clamp(28px,calc(var(--u) * 6.500),56px)}
+.panels{flex:1;height:auto;min-height:0}
+.why{align-items:center;align-content:center;padding-block:calc(var(--head) + var(--u) * 2) calc(var(--u) * 3)}
+.why h2{font-size:clamp(28px,calc(var(--u) * 6.500),56px)}.why .lit{font-size:clamp(17px,calc(var(--u) * 2.800),25px);margin-top:calc(var(--u) * 2.500)}
+.why-watch{width:min(15vw,calc(var(--u) * 20),200px);margin-top:calc(var(--u) * 3)}
+.why-item{padding-block:calc(var(--u) * 2.800)}.why-item h3{font-size:clamp(19px,calc(var(--u) * 3.200),28px)}.why-item .ico{width:46px;height:46px}
+.contact{display:flex;align-items:center}
+.contact-in{width:100%;padding-block:calc(var(--head) + var(--u) * 7) calc(var(--u) * 3)}
+.contact-copy h2{font-size:clamp(28px,calc(var(--u) * 6.500),56px)}.contact-copy p{margin-top:calc(var(--u) * 2)}.mail{margin-top:calc(var(--u) * 2)}
+.contact-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:calc(var(--u) * 1.600) 20px;padding-block:calc(var(--u) * 3 + 44px) calc(var(--u) * 3)}
+.contact-form label:nth-of-type(3),.contact-form label:nth-of-type(4),.contact-form .button,.contact-form .form-note{grid-column:1/-1}
+.contact-form input,.contact-form textarea{padding-block:calc(var(--u) * .8)}.contact-form textarea{height:calc(var(--u) * 11 + 10px)}.contact-form .button{margin-top:0}
+.string{top:-96px;height:130px}
+
+@media(max-width:820px){
+  /* services: four tiles in a 2 x 2 grid */
+  .services{padding-top:calc(var(--head) + var(--u) * 1.500);padding-bottom:10px}
+  .services-head{gap:6px;margin-bottom:calc(var(--u) * 1.500)}.services-head h2{font-size:clamp(23px,calc(var(--u) * 4),34px)}
+  .services-head p{font-size:clamp(13px,calc(var(--u) * 1.900),17px);line-height:1.35}
+  .panels{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:6px;padding-inline:8px}
+  .panel,.panel:first-child,.panel:last-child{height:auto;min-height:0;margin:0;clip-path:none;border-radius:12px}
+  .panel .panel-txt,.panel:first-child .panel-txt,.panel:last-child .panel-txt{left:10px;right:10px;bottom:10px}
+  .panel .ico{width:24px;height:24px;margin-bottom:4px}.panel h3{font-size:clamp(14px,calc(var(--u) * 2.200),19px)}
+  .panel .panel-txt p{font-size:clamp(11px,calc(var(--u) * 1.600),14px);line-height:1.3;margin-top:4px}
+  /* why: compact 2 x 2 */
+  .why{gap:calc(var(--u) * 2.500);padding-block:calc(var(--head) + var(--u) * 2) calc(var(--u) * 2)}
+  .why h2{font-size:clamp(24px,calc(var(--u) * 4.200),36px)}.why .lit{font-size:clamp(15px,calc(var(--u) * 2.200),19px);padding-right:0;margin-top:calc(var(--u) * 1.500)}
+  .why-watch{display:none}
+  .why-list{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:14px}
+  .why-item,.why-item:hover{display:block;padding:calc(var(--u) * 1.800) 0;border-bottom:0}.why-item:last-child{border-bottom:0}
+  .why-item .ico{width:28px;height:28px;margin-bottom:6px}.why-item h3{font-size:clamp(15px,calc(var(--u) * 2.400),20px);margin-bottom:4px}.why-item p{font-size:clamp(12px,calc(var(--u) * 1.800),15px);line-height:1.35}
+  /* contact: heading, direct lines and a short form */
+  .contact-in{gap:calc(var(--u) * 2.500);padding-block:calc(var(--head) + var(--u) * 1.500) calc(var(--u) * 2)}
+  .contact-copy p,.string{display:none}.contact-copy h2{font-size:clamp(24px,calc(var(--u) * 4.200),36px)}
+  .mail{margin-top:calc(var(--u) * 1);font-size:15px;padding-block:4px 2px}.wa-line{margin-top:4px;font-size:15px;padding-block:4px}.wa-line svg{width:20px;height:20px}
+  .tag-wrap{transform:none}.js .tag-wrap.in{animation:none}
+  .contact-form{padding:52px 18px 16px;gap:calc(var(--u) * 1.100) 12px;clip-path:polygon(44px 0,calc(100% - 44px) 0,100% 44px,100% 100%,0 100%,0 44px);background:radial-gradient(circle at 50% 24px,#080b14 8px,#8b6444 9px 13px,transparent 14px),linear-gradient(160deg,#dcb693,var(--kraft))}
+  .contact-form label{font-size:13px}.contact-form input,.contact-form textarea{padding-block:4px;font-size:16px;margin-top:0}
+  .contact-form textarea{height:calc(var(--u) * 7 + 10px)}.contact-form textarea::placeholder{font-size:13px}
+  .contact-form .button{min-height:44px}.form-note{display:none}
+}
+
+/* keep the floating button off the text */
+.panels .panel:last-child .panel-txt{padding-right:56px}
+@media(max-width:820px){.wa-float{width:46px;height:46px;right:8px;bottom:8px}.wa-float svg{width:26px;height:26px}
+  .panels .panel:last-child .panel-txt{padding-right:40px}.steps li p,.coverage-copy small,.why-item:nth-child(4) p,.creds li{padding-right:36px}}
+@media(min-width:821px) and (max-width:1100px){.panels .panel:last-child .panel-txt{bottom:68px}}
