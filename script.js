@@ -115,7 +115,7 @@ function drawHero(p, now) {
     const spread = o;
     const drift = phone ? .25 : 1;                              // a finger should hit what it touches
     const x = -ptr.x * 38 * l.depth * drift + l.out[0] * spread * S, y = -ptr.y * 24 * l.depth * drift + l.out[1] * spread * S;
-    const tf = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${(l.out[2] * spread * 1.6).toFixed(2)}deg) scale(${(1 + spread * .12 * l.depth).toFixed(3)})`;
+    const tf = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${(l.out[2] * spread * 1.6).toFixed(2)}deg) scale(${(1 + spread * .35 * l.depth).toFixed(3)})`;
     for (const el of l.els) el.style.transform = tf;
   }
   copy.style.translate = `0 ${(-p * 34).toFixed(1)}vh`;
