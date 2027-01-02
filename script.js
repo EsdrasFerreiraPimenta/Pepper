@@ -4,10 +4,11 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const small = matchMedia('(max-width: 820px)');
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ease = t => t * t * (3 - 2 * t);
+const { t: tr, onChange } = window.BFI_LANG;
 
 // ---------- Navigation ----------
 const toggle = $('#menu-toggle'), nav = $('#nav');
-const setMenu = open => { nav.classList.toggle('open', open); toggle.setAttribute('aria-expanded', open); toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation'); };
+const setMenu = open => { nav.classList.toggle('open', open); toggle.setAttribute('aria-expanded', open); toggle.setAttribute('aria-label', tr(open ? 'Close navigation' : 'Open navigation')); };
 toggle.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
 nav.addEventListener('click', e => e.target.closest('a') && setMenu(false));
 addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); toggle.focus(); } });
@@ -150,7 +151,7 @@ function drawHero(p, now) {
     lensText.replaceChildren();
     if (found) {
       const head = document.createElement('strong');
-      head.textContent = found.suspect ? 'Fake' : 'Original';
+      head.textContent = tr(found.suspect ? 'Fake' : 'Original');
       lensText.append(head);
     }
   }
@@ -188,10 +189,16 @@ function drawProcess(p) {
 }
 
 // ---------- Lit paragraph and drawn icons ----------
-const lit = $('#lit'), words = lit.textContent.split(' ');
-lit.innerHTML = '';
-words.forEach((w, i) => { const s = document.createElement('span'); s.textContent = w; lit.append(s, i < words.length - 1 ? ' ' : ''); });
-const litWords = $$('span', lit), watch = $('#watch'), aboutImg = $('#about-img'), contactBg = $('.contact-bg');
+const lit = $('#lit'), litEnglish = lit.textContent;
+let litWords = [];
+function relight() {
+  const words = tr(litEnglish).split(' ');
+  lit.replaceChildren();
+  words.forEach((w, i) => { const s = document.createElement('span'); s.textContent = w; if (still) s.className = 'on'; lit.append(s, i < words.length - 1 ? ' ' : ''); });
+  litWords = $$('span', lit);
+}
+relight();
+const watch = $('#watch'), aboutImg = $('#about-img'), contactBg = $('.contact-bg');
 const inView = $$('.reveal, .ico, #tag-form');
 if ('IntersectionObserver' in window) {
   const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } }), { threshold: .15 });
@@ -236,7 +243,7 @@ function frame(now) {
   if (near(proc)) { pp += (through(proc) - pp) * .14; drawProcess(pp); } else pp = through(proc);
   if (near(cov)) { pm += (through(cov) - pm) * .12; drawMap(pm); } else pm = through(cov);
   for (const s of seams) if (near(s)) s.style.setProperty('--s', ease(clamp((innerHeight - s.getBoundingClientRect().top) / (innerHeight * .55))).toFixed(3));
-  if (near(lit)) { const n = clamp((pass(lit) - .18) / .4) * words.length; litWords.forEach((s, i) => s.classList.toggle('on', i < n)); }
+  if (near(lit)) { const n = clamp((pass(lit) - .18) / .4) * litWords.length; litWords.forEach((s, i) => s.classList.toggle('on', i < n)); }
   if (near(watch)) watch.style.transform = `rotate(${(pass(watch) * 50 - 25).toFixed(2)}deg)`;
   if (near(aboutImg)) aboutImg.style.transform = `translateY(${(pass(aboutImg) * 18 - 9).toFixed(2)}%)`;
   if (near(contactBg)) contactBg.style.transform = `translateY(${(pass(contactBg) * 14 - 7).toFixed(2)}%)`;
@@ -252,8 +259,16 @@ if (still) {                                                    // finished stat
 $('#contact-form').addEventListener('submit', e => {
   e.preventDefault();
   const d = new FormData(e.target), to = 'info@brazilfieldintelligence.com';
-  const body = `Name: ${d.get('name')}\nCompany: ${d.get('company') || '-'}\nEmail: ${d.get('email')}\n\n${d.get('message')}`;
-  location.href = `mailto:${to}?subject=${encodeURIComponent('Investigation inquiry')}&body=${encodeURIComponent(body)}`;
-  $('#form-note').textContent = `Finish sending in your email app. If it did not open, write to ${to}.`;
+  const body = `${tr('Name')}: ${d.get('name')}\n${tr('Company')}: ${d.get('company') || '-'}\n${tr('Email')}: ${d.get('email')}\n\n${d.get('message')}`;
+  location.href = `mailto:${to}?subject=${encodeURIComponent(tr('Investigation inquiry'))}&body=${encodeURIComponent(body)}`;
+  $('#form-note').textContent = `${tr('Finish sending in your email app. If it did not open, write to')} ${to}.`;
+});
+
+// Text length changes with the language, so rebuild what depends on it.
+onChange(() => {
+  relight();
+  verdictNow = '';
+  setMenu(nav.classList.contains('open'));
+  layout();
 });
 }

@@ -5,6 +5,7 @@ Site estático (HTML, CSS e JavaScript, sem build). Para ver localmente: `python
 - `index.html`: textos e seções
 - `styles.css`: identidade visual, layout e animações
 - `script.js`: lente, camadas do hero, cenas de rolagem, mapa e formulário
+- `i18n.js`: textos em espanhol e português (o inglês fica no `index.html`)
 - `map.js`: contorno do Brasil e do Paraná ([@svg-maps/brazil](https://www.npmjs.com/package/@svg-maps/brazil), CC BY 4.0, adaptado)
 - `assets/img/`: produtos recortados das fotos e das imagens de referência; os arquivos `-x` são a versão vista pela lente
 

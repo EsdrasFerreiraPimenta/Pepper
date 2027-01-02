@@ -123,6 +123,14 @@ h1 span{display:block;overflow:clip;overflow-clip-margin:.12em}h1 b{display:bloc
 .wa-float:hover{transform:scale(1.08)}.wa-float svg{width:32px;height:32px}
 .wa-line{display:flex;align-items:center;gap:10px;width:max-content;max-width:100%;margin-top:14px;padding:8px 0;font-size:18px;font-weight:600}.wa-line svg{width:26px;height:26px;color:#25d366;flex:none}
 
+/* Language switch */
+.lang{display:flex;flex:none;border:1px solid var(--line);border-radius:99px;padding:2px;margin-left:auto;background:#07111ecc}
+.lang button{min-width:36px;min-height:34px;border:0;border-radius:99px;background:none;color:#c6d2de;font:700 13px "Hanken Grotesk",Arial,sans-serif;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--green);color:#04100a}
+html:not([lang=en]) h1{font-size:clamp(36px,min(4.100vw,7.800svh),74px)}
+@media(min-width:821px) and (max-width:1240px){.nav{gap:14px;font-size:14px}.site-header{gap:14px;padding-inline:22px}.header-cta{display:none}.brand-name{font-size:14px}}
+@media(min-width:821px) and (max-width:960px){.nav{gap:10px;font-size:13px}.brand-name{display:none}}
+
 /* Why */
 .why{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.150fr);gap:clamp(40px,7vw,120px);padding-block:clamp(44px,5.500vw,84px)}
 .why-intro{position:relative}.lit{font-size:clamp(20px,1.800vw,27px);line-height:1.35;margin-top:26px;font-weight:500;max-width:22em}.lit span{color:#8293a6;transition:color .5s}.lit span.on{color:#fff}
@@ -183,6 +191,9 @@ h1 span{display:block;overflow:clip;overflow-clip-margin:.12em}h1 b{display:bloc
   .eyebrow{font-size:10.500px;letter-spacing:.04em;white-space:nowrap}.eyebrow i{padding:0 .3em}
   h1{font-size:clamp(27px,min(8.200vw,4.800svh),56px);margin:10px 0}.lead{font-size:clamp(14px,2svh,18px);line-height:1.4;margin-bottom:14px}.hero .button{min-height:46px}.hero-proof{display:none}
   .stage{width:var(--mw,96vw);left:var(--ml,2vw);top:var(--mt,58%);right:auto;bottom:auto}
+  .site-header{gap:8px;padding-inline:14px}.brand{gap:8px}.brand-mark{width:30px;height:36px}.brand-name{font-size:13px}
+  .lang button{min-width:32px;font-size:12px}.menu-toggle{width:44px;padding:10px;order:3}.lang{order:2}
+  html:not([lang=en]) h1{font-size:clamp(26px,min(7.600vw,4.500svh),52px)}html:not([lang=en]) .eyebrow{font-size:9px;letter-spacing:.02em}
   .beams{position:absolute;inset:0;mask:linear-gradient(transparent 42%,#000 64%)}.beams i:nth-child(1){--w:16vw;--x:50vw}.beams i:nth-child(2){--w:5vw;--x:76vw}
   .services-head,.why,.about,.contact-in{grid-template-columns:minmax(0,1fr)}
   .panels{flex-direction:column;height:auto;margin:0;gap:0}.panel,.panel:first-child,.panel:last-child{flex:none;height:300px;transform:none;clip-path:polygon(0 0,100% 26px,100% 100%,0 calc(100% - 26px));margin-bottom:-20px}.panel-img{transform:none;inset:0}.panel-img img{opacity:.85}.panel-txt,.panel:first-child .panel-txt,.panel:last-child .panel-txt{transform:none;left:var(--gut);right:var(--gut);bottom:44px}.panel .ico{width:36px;height:36px;margin-bottom:8px}.panel-txt p,.panel.open p{max-height:none;opacity:1;width:auto;margin-top:6px}.panel:after{border:0!important}
